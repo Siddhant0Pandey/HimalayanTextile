@@ -77,7 +77,7 @@ const MyMap = () => {
         </div>
 
         {/* Map Frame */}
-        <div className="relative rounded-3xl overflow-hidden border border-[#E6DFD1] shadow-lg bg-[#F3EFE6]">
+        <div className="relative z-0 isolate rounded-3xl overflow-hidden border border-[#E6DFD1] shadow-lg bg-[#F3EFE6]">
           <MapContainerComponent
             countries={countries}
             onMarkerClick={handleMarkerClick}
