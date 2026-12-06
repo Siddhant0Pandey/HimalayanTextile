@@ -5,30 +5,7 @@ import MarkerComponent from "./MarkerComponent";
 
 const MapContainerComponent = ({ countries, onMarkerClick }) => {
   const [shouldAnimateMarkers, setShouldAnimateMarkers] = useState(false);
-  const [mapHeight, setMapHeight] = useState("100vh");
   const mapRef = useRef(null);
-
-  
-  useEffect(() => {
-    const setAccurateMobileHeight = () => {
-      const isMobile = window.innerWidth < 768;
-      if (isMobile) {
-        const actualHeight = window.innerHeight;
-        setMapHeight(`${actualHeight}px`);
-      } else {
-        setMapHeight("100vh");
-      }
-    };
-
-    setAccurateMobileHeight();
-    window.addEventListener("resize", setAccurateMobileHeight);
-    window.addEventListener("orientationchange", setAccurateMobileHeight);
-
-    return () => {
-      window.removeEventListener("resize", setAccurateMobileHeight);
-      window.removeEventListener("orientationchange", setAccurateMobileHeight);
-    };
-  }, []);
 
   const fitMarkersInView = (mapInstance) => {
     if (!countries || countries.length === 0) return;
@@ -54,49 +31,42 @@ const MapContainerComponent = ({ countries, onMarkerClick }) => {
 
     mapInstance.fitBounds(bounds, {
       padding: [40, 40],
-      maxZoom: 6,
+      maxZoom: 5,
     });
   };
 
   useEffect(() => {
-    const timer = setTimeout(() => setShouldAnimateMarkers(true), 300);
+    const timer = setTimeout(() => setShouldAnimateMarkers(true), 250);
     const fitTimer = setTimeout(() => {
       if (mapRef.current) fitMarkersInView(mapRef.current);
-    }, 500);
+    }, 450);
 
     return () => {
       clearTimeout(timer);
       clearTimeout(fitTimer);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [countries]);
 
-  const mapContainerStyle = {
-    width: "100vw",
-    height: mapHeight,
-    minHeight: "300px",
-    position: "relative",
-    overflow: "hidden",
-  };
-
   return (
-    <div style={mapContainerStyle}>
+    <div className="w-full h-[55dvh] md:h-[68dvh] min-h-[340px] relative">
       <MapContainer
         ref={mapRef}
-        center={[20, 0]}
+        center={[20, 10]}
         zoom={2}
-        scrollWheelZoom={false} 
+        scrollWheelZoom={false}
         doubleClickZoom={true}
-        touchZoom={true} 
-        dragging={false} 
-        keyboard={false}
-        zoomControl={true} 
+        touchZoom={true}
+        dragging={true}
+        keyboard={true}
+        zoomControl={true}
         style={{ width: "100%", height: "100%" }}
         whenReady={(map) => {
           mapRef.current = map.target;
           setTimeout(() => {
             map.target.invalidateSize();
             fitMarkersInView(map.target);
-          }, 100);
+          }, 120);
         }}
       >
         <TileLayer
@@ -105,7 +75,7 @@ const MapContainerComponent = ({ countries, onMarkerClick }) => {
         />
         {countries?.map((country, index) => (
           <MarkerComponent
-            key={`marker-${index}-${country.name || country.id || index}`}
+            key={`marker-${index}-${country.name || index}`}
             country={country}
             onClick={onMarkerClick}
             index={index}

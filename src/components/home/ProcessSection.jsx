@@ -1,226 +1,98 @@
-/* eslint-disable no-unused-vars */
-import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { Leaf, Droplets, Wind, Sparkles } from 'lucide-react';
+import React from "react";
+import { Leaf, Droplets, Wind, Sparkles } from "lucide-react";
+import Reveal from "../common/Reveal";
 
 const processSteps = [
-  { 
-    name: "Raw Fiber", 
-    image: "/assets/img/Fiber/rawfiber.png", 
-    story: "High in the Himalayas, natural fiber grows naturally in pristine mountain conditions",
+  {
+    name: "Raw Fiber",
+    image: "/assets/img/Fiber/rawfiber.png",
+    story:
+      "High in the Himalayas, natural fiber grows naturally in pristine mountain conditions.",
     icon: Leaf,
-    step: "01"
+    step: "01",
   },
-  { 
-    name: "Degummed", 
-    image: "/assets/img/extra/degummed.png", 
-    story: "Traditional water processing removes natural impurities while preserving fiber strength",
+  {
+    name: "Degummed",
+    image: "/assets/img/extra/degummed.png",
+    story:
+      "Traditional water processing removes natural impurities while preserving fiber strength.",
     icon: Droplets,
-    step: "02"
+    step: "02",
   },
-  { 
-    name: "Yarn", 
-    image: "/assets/img/yarn/rawyarn.png", 
-    story: "Ancient spinning techniques transform clean fibers into strong, durable threads",
+  {
+    name: "Yarn",
+    image: "/assets/img/yarn/rawyarn.png",
+    story:
+      "Ancient spinning techniques transform clean fibers into strong, durable threads.",
     icon: Wind,
-    step: "03"
+    step: "03",
   },
-  { 
-    name: "Fabric", 
-    image: "/assets/img/fabric/fabric.png", 
-    story: "Master weavers craft sustainable textiles using generations of inherited wisdom",
+  {
+    name: "Fabric",
+    image: "/assets/img/fabric/fabric.png",
+    story:
+      "Master weavers craft sustainable textiles using generations of inherited wisdom.",
     icon: Sparkles,
-    step: "04"
+    step: "04",
   },
 ];
 
-const ProcessCard = ({ step, index }) => {
-  const cardRef = useRef(null);
-  const isInView = useInView(cardRef, { 
-    once: false, 
-    amount: 0.3,
-    margin: "-50px 0px -50px 0px"
-  });
-  
-  const StepIcon = step.icon;
-  const isEven = index % 2 === 0;
-
-  const cardVariants = {
-    hidden: {
-      opacity: 0,
-      x: isEven ? -60 : 60,
-      y: 30,
-    },
-    visible: {
-      opacity: 1,
-      x: 0,
-      y: 0,
-      transition: {
-        duration: 0.7,
-        delay: index * 0.2,
-        ease: "easeOut"
-      }
-    }
-  };
-
-  const textVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: {
-        duration: 0.5,
-        delay: (index * 0.2) + 0.3
-      }
-    }
-  };
-
-  const timelineDotVariants = {
-    hidden: { scale: 0, opacity: 0 },
-    visible: {
-      scale: 1,
-      opacity: 1,
-      transition: {
-        duration: 0.4,
-        delay: (index * 0.2) + 0.1,
-        ease: "easeOut"
-      }
-    }
-  };
-
-  return (
-   <div className="relative flex flex-col md:flex-row items-center mb-16 last:mb-0 overflow-hidden">
-  {/* Timeline line */}
-  <div className="absolute left-1/2 transform -translate-x-1/2 w-0.5 h-full bg-gray-300 -z-10">
-    {index < processSteps.length - 1 && (
-      <motion.div
-        className="w-full bg-gray-400"
-        initial={{ height: 0 }}
-        animate={isInView ? { height: "100%" } : { height: 0 }}
-        transition={{ duration: 0.8, delay: index * 0.2 + 0.5 }}
-      />
-    )}
-  </div>
-
-  {/* Content */}
-  <div
-    className={`flex flex-col md:flex-row items-center w-full ${
-      isEven ? "md:flex-row" : "md:flex-row-reverse"
-    }`}
-  >
-    {/* Card */}
-    <motion.div
-      ref={cardRef}
-      variants={cardVariants}
-      initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
-      className={`w-full md:w-6/12 lg:w-5/12 ${
-        isEven ? "md:pr-8" : "md:pl-8"
-      } mb-8 md:mb-0 overflow-x-hidden`}
-    >
-      <div className="bg-white/95 backdrop-blur-sm rounded-xl overflow-hidden shadow-lg border border-gray-200 hover:shadow-xl transition-shadow duration-300">
-        <div className="flex flex-col sm:flex-row">
-          <div className="w-full sm:w-32 h-32 relative overflow-hidden flex-shrink-0">
-            <img
-              src={step.image}
-              alt={step.name}
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-black/10" />
-          </div>
-
-          <motion.div variants={textVariants} className="flex-1 p-4 sm:p-6">
-            <div className="flex items-center gap-3 mb-3">
-              <span className="text-xl sm:text-2xl font-bold text-gray-400">{step.step}</span>
-              <StepIcon size={20} className="text-gray-600" />
-              <h3 className="text-base sm:text-lg font-semibold text-gray-800">{step.name}</h3>
-            </div>
-            <p className="text-gray-600 text-sm leading-relaxed">{step.story}</p>
-          </motion.div>
-        </div>
-      </div>
-    </motion.div>
-
-    {/* Timeline Dot */}
-    <motion.div
-      variants={timelineDotVariants}
-      initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
-      className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-green-800 rounded-full border-4 border-white shadow-lg z-10"
-    />
-
-    {/* Spacer to balance layout */}
-    <div className="hidden md:block w-full md:w-6/12 lg:w-5/12" />
-  </div>
-</div>
-
-  );
-};
-
 export default function ProcessSection() {
-  const titleRef = useRef(null);
-  const titleInView = useInView(titleRef, { once: false, amount: 0.3 });
-
-  const titleVariants = {
-    hidden: { 
-      opacity: 0, 
-      y: 50
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.8,
-        ease: "easeOut"
-      }
-    }
-  };
-
-  const subtitleVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { duration: 0.6, delay: 0.3 }
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white pb-12">
-      {/* Header Section */}
-      <motion.div
-        ref={titleRef}
-        variants={titleVariants}
-        initial="hidden"
-        animate={titleInView ? "visible" : "hidden"}
-        className="pt-20 pb-16 px-4 sm:px-8 text-center"
-      >
+    <section className="py-20 md:py-28 bg-[#F3EFE6] border-b border-[#E6DFD1]">
+      <div className="editorial-container">
+        <Reveal>
+          <div className="text-center max-w-3xl mx-auto mb-14 md:mb-16">
+            <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold mb-3">
+              Our Craft Lineage
+            </p>
+            <h2 className="font-serif-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold text-[#14261C] leading-tight">
+              From Mountain to Market
+            </h2>
+            <p className="mt-3 text-[#525E56] text-base md:text-lg">
+              A journey through ancient wisdom and modern sustainability
+            </p>
+          </div>
+        </Reveal>
 
-        <h1 className="text-4xl sm:text-6xl font-bold mb-6 text-gray-800">  
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {processSteps.map((step, index) => {
+            const StepIcon = step.icon;
+            return (
+              <Reveal key={step.name} delay={index * 90}>
+                <article className="group h-full bg-[#FBF9F5] border border-[#E6DFD1] rounded-2xl overflow-hidden flex flex-col shadow-xs hover:shadow-md transition-shadow">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-[#E6DFD1]">
+                    <img
+                      src={step.image}
+                      alt={step.name}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#14261C]/90 text-[#FBF9F5] font-mono text-xs font-medium">
+                      {step.step}
+                    </span>
+                  </div>
 
-          From Mountain to Market
-        </h1>
-        
-        <motion.p 
-          variants={subtitleVariants}
-          className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed"
-        >
-          A journey through ancient wisdom and modern sustainability
-        </motion.p>
-      </motion.div>
-
-      {/* Timeline Section */}
-      <div className="px-4 sm:px-8 lg:px-16 pb-20">
-        <div className="max-w-6xl mx-auto relative">
-          {processSteps.map((step, index) => (
-            <ProcessCard
-              key={step.name}
-              step={step}
-              index={index}
-            />
-          ))}
+                  <div className="p-6 flex-1 flex flex-col">
+                    <div className="flex items-center gap-2.5 mb-2.5">
+                      <StepIcon
+                        className="w-4 h-4 text-[#1B6B42] shrink-0"
+                        aria-hidden="true"
+                      />
+                      <h3 className="font-serif-display text-2xl font-semibold text-[#14261C]">
+                        {step.name}
+                      </h3>
+                    </div>
+                    <p className="text-sm text-[#525E56] leading-relaxed">
+                      {step.story}
+                    </p>
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

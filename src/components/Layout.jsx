@@ -1,16 +1,21 @@
-import React from 'react'
-import Navbar from './navbar/Navbar'
-import { Outlet } from 'react-router-dom'
-import Footer from './Footer'
+import React from "react";
+import { Outlet } from "react-router-dom";
+import Navbar from "./navbar/Navbar";
+import Footer from "./Footer";
 
 function Layout() {
   return (
-    <>
-    <Navbar/>
-    <Outlet/>
-    <Footer/>
-    </>
-  )
+    <div className="min-h-dvh flex flex-col bg-[#FBF9F5] text-[#18201B]">
+      <a href="#main-content" className="skip-link visually-hidden">
+        Skip to main content
+      </a>
+      <Navbar />
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+        <Outlet />
+      </main>
+      <Footer />
+    </div>
+  );
 }
 
-export default Layout
+export default Layout;

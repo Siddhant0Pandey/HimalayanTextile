@@ -1,20 +1,19 @@
-import React, { useState, useEffect } from "react";
-import processBg from "/assets/img/processBg.jpg";
-// public\assets\img\processBg.jpg
+import React from "react";
 import {
-  FaSeedling, // For Fiber Sourcing
-  FaIndustry, // For Yarn Spinning
-  FaPalette, // For Dyeing & Finishing
-  FaShieldAlt, // For Quality Control
+  FaSeedling,
+  FaIndustry,
+  FaPalette,
+  FaShieldAlt,
   FaBolt,
 } from "react-icons/fa";
+import Reveal from "../common/Reveal";
 
 const timelineData = [
   {
     id: 1,
     title: "Fiber Sourcing",
     description:
-      "Carefully selected cotton, wool, and synthetic blends from trusted suppliers.",
+      "Carefully selected natural fibers and blends from trusted local growers and suppliers.",
     bgImage: "/assets/img/fiberSourcing.jpg",
     icon: FaSeedling,
   },
@@ -52,129 +51,75 @@ const timelineData = [
 ];
 
 export default function VerticalTimeline() {
-  const [activeItems, setActiveItems] = useState([]);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const cards = document.querySelectorAll(".timeline-card");
-      let newActiveItems = [];
-
-      cards.forEach((card, index) => {
-        const rect = card.getBoundingClientRect();
-        const inView = rect.top < window.innerHeight * 0.75;
-
-        if (inView) {
-          newActiveItems.push(index);
-        }
-      });
-
-      setActiveItems(newActiveItems);
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
-    <div className="relative flex flex-col items-center px-4 pt-20">
-      <div className="absolute top-0 left-0 h-full w-full -z-10 blur-sm">
-        <img
-          src={processBg}
-          alt="process background"
-          className="h-full w-full object-cover"
-        />
-      </div>
+    <section className="py-20 md:py-28 bg-[#F3EFE6] border-b border-[#E6DFD1]">
+      <div className="editorial-container">
+        <Reveal>
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold mb-3">
+              Production Discipline
+            </p>
+            <h2 className="font-serif-display text-[clamp(2.25rem,4.5vw,3.5rem)] font-semibold text-[#14261C]">
+              Our Process
+            </h2>
+          </div>
+        </Reveal>
 
-      {/* <div className="flex flex-col items-center min-h-screen bg-gray-100 py-12 px-4"> */}
-      <h1 className="text-4xl font-bold mb-12 text-center text-[#1fa951]">
-        Our Process
-      </h1>
+        <div className="relative max-w-5xl mx-auto">
+          <div
+            className="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-[#1B6B42]/25"
+            aria-hidden="true"
+          />
 
-      <div className="flex justify-center w-full max-w-6xl">
-        <div className="relative w-full">
-          {/* Vertical Line */}
-          <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-[#1fa951] z-0"></div>
-
-          <div className="relative">
+          <div className="space-y-10 md:space-y-14">
             {timelineData.map((item, index) => {
               const isLeft = index % 2 === 0;
               const Icon = item.icon;
-
               return (
-                <div
-                  key={item.id}
-                  className={`timeline-card mb-20 flex flex-col md:flex-row ${
-                    isLeft ? "md:flex-row" : "md:flex-row-reverse"
-                  } items-center justify-between relative`}
-                >
-                  {/* Connector Line (only on md+) */}
+                <Reveal key={item.id} delay={index * 60}>
                   <div
-                    className={`hidden md:flex w-1/2 justify-${
-                      isLeft ? "end" : "start"
-                    } pr-4 pl-4`}
-                  >
-                    <div
-                      className={`w-1 ${
-                        activeItems.includes(index)
-                          ? "bg-[#1fa951] h-full"
-                          : "h-0"
-                      } transition-all duration-700`}
-                    ></div>
-                  </div>
-
-                  {/* Card Content */}
-                  <div
-                    className={`w-full md:w-5/12 transition-all duration-700 ease-in-out transform ${
-                      activeItems.includes(index)
-                        ? "translate-y-0 opacity-100"
-                        : isLeft
-                        ? "-translate-x-10 opacity-0"
-                        : "translate-x-10 opacity-0"
+                    className={`relative flex flex-col md:flex-row items-center gap-6 ${
+                      isLeft ? "md:flex-row" : "md:flex-row-reverse"
                     }`}
                   >
-                    <div className="bg-white rounded-lg shadow-lg overflow-hidden">
-                      <div className="h-48 overflow-hidden relative">
-                        <div
-                          className={`absolute inset-0 ${
-                            index === 0 || index === 2
-                              ? "bg-center"
-                              : "bg-cover"
-                          }`}
-                          style={{ backgroundImage: `url(${item.bgImage})` }}
-                        ></div>
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-                      </div>
-                      <div className="p-6">
-                        <h3 className="text-2xl font-bold mb-2 text-darkText">
-                          {item.title}
-                        </h3>
-                        <p className="text-gray-600">{item.description}</p>
-                      </div>
+                    <div className="w-full md:w-[calc(50%-2rem)]">
+                      <article className="bg-[#FBF9F5] border border-[#E6DFD1] rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-shadow">
+                        <div className="aspect-[16/9] overflow-hidden bg-[#E6DFD1] relative">
+                          <img
+                            src={item.bgImage}
+                            alt={item.title}
+                            loading="lazy"
+                            className="w-full h-full object-cover"
+                          />
+                          <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#14261C]/90 text-[#FBF9F5] font-mono text-xs">
+                            Stage 0{item.id}
+                          </span>
+                        </div>
+                        <div className="p-6">
+                          <h3 className="font-serif-display text-2xl font-semibold text-[#14261C] mb-2">
+                            {item.title}
+                          </h3>
+                          <p className="text-sm text-[#525E56] leading-relaxed">
+                            {item.description}
+                          </p>
+                        </div>
+                      </article>
                     </div>
-                  </div>
 
-                  {/* Icon Centered (only on md+) */}
-                  <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 z-10">
-                    <div
-                      className={`flex items-center justify-center w-12 h-12 rounded-full border-4 border-white bg-[#1fa951] shadow-lg transition-all duration-500 ${
-                        activeItems.includes(index) ? "scale-100" : "scale-0"
-                      }`}
-                    >
-                      {Icon && <Icon className="text-white" size={18} />}
+                    <div className="hidden md:flex w-16 justify-center z-10">
+                      <div className="w-11 h-11 rounded-full bg-[#1B6B42] text-[#FBF9F5] border-4 border-[#F3EFE6] shadow-md flex items-center justify-center">
+                        <Icon size={16} aria-hidden="true" />
+                      </div>
                     </div>
+
+                    <div className="hidden md:block md:w-[calc(50%-2rem)]" />
                   </div>
-                </div>
+                </Reveal>
               );
             })}
           </div>
         </div>
       </div>
-
-      {/* Scroll Down Indicator  
-      <div className="mt-6 animate-bounce">
-        <FaChevronDown size={32} className="text-[#1fa951]" />
-      </div> / */}
-    </div>
+    </section>
   );
 }

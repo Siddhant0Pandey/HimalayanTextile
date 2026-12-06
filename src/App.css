@@ -1,110 +1,17 @@
-/* :root {
-  --vh: 1vh;
+/* Subtle Leaflet overrides to match Editorial Heritage theme */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background-color: #e9efe9;
 }
 
-html, body, #root {
-  margin: 0;
-  padding: 0;
-  height: 100%;
-} */
-
-
-
-
-.text-stroke {
-  -webkit-text-stroke: 1px #fff   ;
-  color: transparent;
-}
-.text-stroke-setusapart{
-  -webkit-text-stroke: 2px #1d1f10; 
-  color: transpardarkent;
-}
-.text-stroke-coreValue{
-  -webkit-text-stroke: 2px #edfeee; 
-  color: transpardarkent;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none; 
+.leaflet-popup-content-wrapper {
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-sand);
+  box-shadow: 0 12px 30px rgba(20, 38, 28, 0.14);
 }
 
-/* loading animation */
-
-.loader-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100vh;
-  background-color: #18181C;
-}
-
-.mountain-svg {
-  width: 300px;
-  height: auto;
-}
-.mountain-path {
-  stroke-dasharray: 1000;
-  stroke-dashoffset: 1000;
-  animation: drawMountain 3s linear forwards;
-}
-
-@keyframes drawMountain {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-/* about */
-.perspective {
-  perspective: 800px;
-}
-
-.transform-style-preserve {
-  transform-style: preserve-3d;
-}
-
-
-.text-image-fill {
-  background-image: url('/assets/img/processBg.jpg');
-  background-size: contain;
-  background-position: center;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-
-.text-image-fill2 {
-  background-image: url('/assets/img/processBg.jpg');
-  background-size: contain;
-  background-position: center;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.custom-marker {
-  background-color: #ff5733;
-  border-radius: 50%;
-  width: 20px;
-  height: 20px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
-  transform: translateY(-100px);
-  opacity: 0;
-  transition: transform 0.6s ease-out, opacity 0.6s ease-out;
-}
-
-.custom-marker.marker-drop {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-
-@media (max-width: 600px) {
-  .responsive-box {
-    width: 0;
-    height: 0;
-    opacity: 0;
-  }
+.leaflet-popup-tip {
+  background-color: var(--color-ivory);
 }

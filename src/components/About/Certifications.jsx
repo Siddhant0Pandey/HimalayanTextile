@@ -1,6 +1,5 @@
-/* eslint-disable no-unused-vars */
 import React from "react";
-import { motion } from "framer-motion";
+import Reveal from "../common/Reveal";
 
 const certifications = [
   {
@@ -32,32 +31,39 @@ const certifications = [
 
 const Certifications = () => {
   return (
-    <div className="p-20 bg-[#0A0B0D]">
-      <h3 className="text-center text-2xl sm:text-3xl font-bold mb-8 text-[#1FA951]">
-        Our Certifications
-      </h3>
-      <div className="flex flex-wrap justify-center gap-6">
-        {certifications.map((cert, index) => (
-          <motion.div
-            key={index}
-            className="w-32 h-32 md:w-36 md:h-36 p-4 flex flex-col items-center justify-center rounded-xl shadow-md hover:shadow-xl bg-gray-50 cursor-pointer transition"
-            whileHover={{ scale: 1.1 }}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: index * 0.1 }}
-          >
-            <img
-              src={cert.logo}
-              alt={cert.name}
-              className="w-16 h-16 object-contain"
-            />
-            <p className="text-xs text-center mt-2 text-gray-600">
-              {cert.name}
+    <section className="py-20 md:py-24 bg-[#14261C] text-[#FBF9F5]">
+      <div className="editorial-container">
+        <Reveal>
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold mb-3">
+              Verified Standards
             </p>
-          </motion.div>
-        ))}
+            <h2 className="font-serif-display text-[clamp(2rem,4vw,3.25rem)] font-semibold">
+              Our Certifications
+            </h2>
+          </div>
+        </Reveal>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
+          {certifications.map((cert, index) => (
+            <Reveal key={cert.name} delay={index * 70}>
+              <div className="h-full bg-[#FBF9F5] text-[#18201B] rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-md">
+                <img
+                  src={cert.logo}
+                  alt={cert.name}
+                  loading="lazy"
+                  className="w-16 h-16 object-contain mb-3"
+                />
+                <h3 className="font-serif-display text-xl font-semibold text-[#14261C]">
+                  {cert.name}
+                </h3>
+                <p className="text-xs text-[#525E56] mt-1">{cert.desc}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

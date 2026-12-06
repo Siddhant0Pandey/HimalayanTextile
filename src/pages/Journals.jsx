@@ -4,7 +4,7 @@ import JournalsContent from "../components/Journals/JournalsContent";
 
 function Journals() {
   return (
-    <div className="bg-white text-darkText">
+    <div className="bg-[#FBF9F5] text-[#18201B]">
       <JournalsHero />
       <JournalsContent />
     </div>

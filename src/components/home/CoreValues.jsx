@@ -1,114 +1,81 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React from "react";
+import Reveal from "../common/Reveal";
 
-gsap.registerPlugin(ScrollTrigger);
+const coreValues = [
+  {
+    num: "01",
+    title: "Ethical Practice",
+    description:
+      "Fair wages, safe ateliers, and long-term partnerships with rural Himalayan farming and weaving communities.",
+  },
+  {
+    num: "02",
+    title: "Best Quality",
+    description:
+      "Every batch of fiber, yarn, and woven yardage is graded for strength, natural luster, and enduring tactile feel.",
+  },
+  {
+    num: "03",
+    title: "Green Commitment",
+    description:
+      "Botanical dyes, minimal water footprints, and 100% biodegradable natural materials with zero synthetic shortcuts.",
+  },
+  {
+    num: "04",
+    title: "Innovation",
+    description:
+      "Bridging ancestral hand-spinning wisdom with modern extraction and precision weaving for global textile applications.",
+  },
+];
 
 const CoreValues = () => {
-  const valuesRef = useRef([]);
-  const titleRef = useRef(null);
-
-  const coreValues = [
-    'Ethical Practice',
-    'Best Quality',
-    'Green Commitment',
-    'Innovation',
-  ];
-
-  useEffect(() => {
-    gsap.fromTo(
-      titleRef.current,
-      { opacity: 0, x: 100 },
-      {
-        opacity: 1,
-        x: 0,
-        duration: 1.4,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: titleRef.current,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse',
-        },
-      }
-    );
-
-    valuesRef.current.forEach((el, index) => {
-      const directions = [
-        { x: -100, y: 0 },
-        { x: 0, y: -100 },
-        { x: -100, y: 100 },
-        { x: 100, y: 100 },
-      ];
-
-      gsap.fromTo(
-        el,
-        {
-          opacity: 0,
-          x: directions[index].x,
-          y: directions[index].y,
-        },
-        {
-          opacity: 1,
-          x: 0,
-          y: 0,
-          duration: 1,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 80%',
-            toggleActions: 'play none none reverse',
-          },
-        }
-      );
-    });
-  }, []);
-
-  // const bgImg =" url('assets/img/bg/corevalue.jpg')"
   return (
-   <section
-  className="relative min-h-screen flex flex-col items-center justify-center px-6 py-20 bg-cover bg-center overflow-hidden"
-  // style={{ backgroundImage: bgImg }}
->
+    <section className="relative overflow-hidden bg-[#14261C] text-[#FBF9F5] py-20 md:py-28">
+      <div
+        className="absolute inset-0 bg-cover bg-center opacity-20 pointer-events-none"
+        style={{ backgroundImage: "url('/assets/img/bg/corevalue.jpg')" }}
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-0 bg-gradient-to-br from-[#0D1912]/90 via-[#14261C]/80 to-[#0D1912]/95 pointer-events-none"
+        aria-hidden="true"
+      />
 
-  <div
-    className="absolute inset-0 bg-cover bg-center  z-0 blur-xs"
-    style={{ backgroundImage: "url('assets/img/bg/corevalue.jpg')" }}
-  />
-  {/* Top blurry gradient */}
-  {/* <div className="absolute top-0 left-0 w-full h-20 bg-gradient-to-b from-gray-100 to-transparent z-10 pointer-events-none" />   */}
+      <div className="relative z-10 editorial-container">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <Reveal className="lg:col-span-4 space-y-4">
+            <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold">
+              Guiding Ethos
+            </p>
+            <h2 className="font-serif-display text-[clamp(2.5rem,5vw,4rem)] font-semibold leading-[1.02]">
+              Our Core <span className="italic font-normal text-[#B88A44]">Values</span>
+            </h2>
+            <p className="text-sm md:text-base text-[#FBF9F5]/75 leading-relaxed">
+              Four enduring principles that govern every harvest, spindle, and
+              handloom in our Himalayan workshops.
+            </p>
+          </Reveal>
 
-  {/* Main content */}
-  <div className="relative w-full max-w-6xl h-[700px] sm:h-[500px] md:h-[600px] lg:h-[650px] flex flex-col-reverse sm:flex-row-reverse items-start sm:items-center justify-between z-20">
-    
-    {/* Circles */}
-    <div className="relative w-full sm:w-2/3 h-full">
-      {coreValues.map((value, idx) => (
-        <div
-          key={idx}
-          ref={(el) => (valuesRef.current[idx] = el)}
-          className="absolute w-40 h-40 sm:w-44 sm:h-44 md:w-48 md:h-48 lg:w-52 lg:h-52 bg-darkText/20 text-white border-2 border-white rounded-full flex items-center justify-center text-center px-4 text-md sm:text-lg md:text-xl font-semibold shadow-xl"
-          style={{
-            top: ['5%', '25%', '50%', '65%'][idx],
-            left: ['5%', '35%', '15%', '55%'][idx],
-          }}
-        >
-          {value}
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {coreValues.map((value, idx) => (
+              <Reveal key={value.title} delay={idx * 90}>
+                <div className="h-full rounded-2xl bg-white/6 backdrop-blur-sm border border-white/12 p-7 hover:border-[#B88A44]/50 transition-colors">
+                  <span className="font-mono text-xs text-[#B88A44]">
+                    {value.num}
+                  </span>
+                  <h3 className="font-serif-display text-2xl md:text-3xl font-semibold text-[#FBF9F5] mt-2 mb-3">
+                    {value.title}
+                  </h3>
+                  <p className="text-sm text-[#FBF9F5]/75 leading-relaxed">
+                    {value.description}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
-      ))}
-    </div>
-
-    {/* Title */}
-    <div
-      ref={titleRef}
-      className="w-full sm:w-1/3 text-left sm:text-right mb-10 sm:mb-0 sm:pl-10"
-    >
-      <h2 className="text-4xl sm:text-6xl md:text-7xl font-extrabold leading-tight text-white">
-        OUR <br /> CORE <br /> VALUES
-      </h2>
-    </div>
-  </div>
-</section>
-
+      </div>
+    </section>
   );
 };
 

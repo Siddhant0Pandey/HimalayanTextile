@@ -1,190 +1,169 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from "react";
+import Reveal from "../common/Reveal";
+
+const processSteps = [
+  {
+    id: 1,
+    title: "Raw Material Sourcing",
+    description:
+      "Premium natural fibers from certified organic farms, ensuring sustainability and quality.",
+    details: [
+      "Organic cotton from certified farms",
+      "Sustainable wool from ethical suppliers",
+      "Bamboo fibers for eco-friendly options",
+      "Quality testing at source",
+    ],
+    duration: "2-3 weeks",
+  },
+  {
+    id: 2,
+    title: "Fiber Processing",
+    description:
+      "Advanced cleaning and preparation techniques that preserve natural fiber properties.",
+    details: [
+      "Gentle washing and scouring",
+      "Natural drying processes",
+      "Fiber grading and sorting",
+      "Quality control checks",
+    ],
+    duration: "1-2 weeks",
+  },
+  {
+    id: 3,
+    title: "Carding & Alignment",
+    description:
+      "Specialized machinery aligns fibers in parallel formation for consistent yarn.",
+    details: [
+      "Automated carding systems",
+      "Fiber alignment verification",
+      "Blend consistency monitoring",
+      "Pre-spinning preparation",
+    ],
+    duration: "3-5 days",
+  },
+  {
+    id: 4,
+    title: "Spinning Excellence",
+    description:
+      "State-of-the-art spinning technology transforms fibers into premium yarn.",
+    details: [
+      "High-speed spinning frames",
+      "Tension control systems",
+      "Twist optimization",
+      "Continuous quality monitoring",
+    ],
+    duration: "1-2 weeks",
+  },
+  {
+    id: 5,
+    title: "Quality Assurance",
+    description:
+      "Rigorous testing ensures every batch meets strict standards for performance.",
+    details: [
+      "Tensile strength testing",
+      "Color fastness verification",
+      "Thickness consistency check",
+      "Final quality certification",
+    ],
+    duration: "2-3 days",
+  },
+];
 
 function YarnProcess() {
   const [activeStep, setActiveStep] = useState(0);
-  const [isVisible, setIsVisible] = useState(false);
-  const containerRef = useRef(null);
-
-  const processSteps = [
-    {
-      id: 1,
-      title: "Raw Material Sourcing",
-      description: "Premium natural fibers from certified organic farms, ensuring sustainability and quality.",
-      details: [
-        "Organic cotton from certified farms",
-        "Sustainable wool from ethical suppliers", 
-        "Bamboo fibers for eco-friendly options",
-        "Quality testing at source"
-      ],
-      duration: "2-3 weeks"
-    },
-    {
-      id: 2,
-      title: "Fiber Processing", 
-      description: "Advanced cleaning and preparation techniques that preserve natural fiber properties.",
-      details: [
-        "Gentle washing and scouring",
-        "Natural drying processes",
-        "Fiber grading and sorting", 
-        "Quality control checks"
-      ],
-      duration: "1-2 weeks"
-    },
-    {
-      id: 3,
-      title: "Carding & Alignment",
-      description: "Specialized machinery aligns fibers in parallel formation for consistent yarn.",
-      details: [
-        "Automated carding systems",
-        "Fiber alignment verification",
-        "Blend consistency monitoring",
-        "Pre-spinning preparation"
-      ],
-      duration: "3-5 days"
-    },
-    {
-      id: 4,
-      title: "Spinning Excellence",
-      description: "State-of-the-art spinning technology transforms fibers into premium yarn.",
-      details: [
-        "High-speed spinning frames",
-        "Tension control systems", 
-        "Twist optimization",
-        "Continuous quality monitoring"
-      ],
-      duration: "1-2 weeks"
-    },
-    {
-      id: 5,
-      title: "Quality Assurance",
-      description: "Rigorous testing ensures every batch meets strict standards for performance.",
-      details: [
-        "Tensile strength testing",
-        "Color fastness verification",
-        "Thickness consistency check", 
-        "Final quality certification"
-      ],
-      duration: "2-3 days"
-    }
-  ];
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsVisible(entry.isIntersecting);
-      },
-      { threshold: 0.3 }
-    );
-
-    if (containerRef.current) {
-      observer.observe(containerRef.current);
-    }
-
-    let interval;
-    if (isVisible) {
-      interval = setInterval(() => {
-        setActiveStep((prev) => (prev + 1) % processSteps.length);
-      }, 5000);
-    }
-
-    return () => {
-      if (containerRef.current) {
-        observer.unobserve(containerRef.current);
-      }
-      clearInterval(interval);
-    };
-  }, [isVisible]);
+  const current = processSteps[activeStep];
 
   return (
-    <div ref={containerRef} className="min-h-screen py-24" style={{ backgroundColor: '#F0F7F4' }}>
-      <div className="max-w-6xl mx-auto px-8">
-        
-        {/* Minimal Header */}
-        <div className="text-center mb-24">
-          <div className="w-12 h-px mx-auto mb-8" style={{ backgroundColor: '#1fa951' }}></div>
-          <h1 className="text-5xl font-normal mb-6 tracking-tight" style={{ color: '#1d1f10' }}>
-            From Fiber to Yarn
-          </h1>
-          <p className="text-lg max-w-2xl mx-auto font-normal leading-relaxed" style={{ color: '#729a78' }}>
-            A refined 5-step process transforming natural fibers into premium yarn through precision and care.
-          </p>
-        </div>
-
-        {/* Process Steps */}
-        <div className="grid lg:grid-cols-5 gap-8 mb-24">
-          {processSteps.map((step, index) => (
-            <div key={step.id} className="text-center">
-              {/* Step Number */}
-              <button
-                onClick={() => setActiveStep(index)}
-                className={`w-12 h-12 mx-auto mb-6 rounded-full border-2 flex items-center justify-center text-sm font-medium transition-all duration-300 ${
-                  activeStep === index 
-                    ? 'text-white border-opacity-0' 
-                    : 'border-opacity-30 hover:border-opacity-50'
-                }`}
-                style={{
-                  backgroundColor: activeStep === index ? '#1fa951' : 'transparent',
-                  borderColor: '#1fa951',
-                  color: activeStep === index ? '#eaeeff' : '#729a78'
-                }}
-              >
-                {index + 1}
-              </button>
-              
-              {/* Step Title */}
-              <h3 className={`text-sm font-medium mb-2 transition-colors duration-300`}
-                  style={{ color: activeStep === index ? '#1d1f10' : '#729a78' }}>
-                {step.title}
-              </h3>
-              
-              {/* Duration */}
-              <p className="text-xs font-normal" style={{ color: '#729a78' }}>
-                {step.duration}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Progress Line */}
-        <div className="relative mb-16">
-          <div className="h-px w-full" style={{ backgroundColor: '#729a78', opacity: 0.2 }}></div>
-          <div 
-            className="absolute top-0 left-0 h-px transition-all duration-1000 ease-out"
-            style={{ 
-              width: `${((activeStep + 1) / processSteps.length) * 100}%`,
-              backgroundColor: '#1fa951'
-            }}
-          ></div>
-        </div>
-
-        {/* Active Step Details */}
-        <div className="max-w-3xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-normal mb-4" style={{ color: '#1d1f10' }}>
-              {processSteps[activeStep].title}
+    <section className="py-20 md:py-28 bg-[#F3EFE6]">
+      <div className="editorial-container">
+        <Reveal>
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold mb-3">
+              5-Stage Workflow
+            </p>
+            <h2 className="font-serif-display text-[clamp(2.25rem,4.5vw,3.5rem)] font-semibold text-[#14261C] mb-3">
+              From Fiber to Yarn
             </h2>
-            <p className="text-lg font-normal leading-relaxed" style={{ color: '#729a78' }}>
-              {processSteps[activeStep].description}
+            <p className="text-base text-[#525E56]">
+              A refined 5-step process transforming natural fibers into premium
+              yarn through precision and care.
+            </p>
+          </div>
+        </Reveal>
+
+        {/* Stepper Controls */}
+        <div
+          className="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-10"
+          role="tablist"
+          aria-label="Yarn manufacturing stages"
+        >
+          {processSteps.map((step, index) => {
+            const active = activeStep === index;
+            return (
+              <button
+                key={step.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveStep(index)}
+                className={`text-left p-4 rounded-2xl border transition-all cursor-pointer ${
+                  active
+                    ? "bg-[#14261C] text-[#FBF9F5] border-[#14261C] shadow-md"
+                    : "bg-[#FBF9F5] text-[#18201B] border-[#E6DFD1] hover:border-[#1B6B42]"
+                }`}
+              >
+                <div className="flex items-center justify-between mb-2">
+                  <span
+                    className={`font-mono text-xs ${
+                      active ? "text-[#B88A44]" : "text-[#1B6B42]"
+                    }`}
+                  >
+                    0{step.id}
+                  </span>
+                  <span
+                    className={`text-[11px] ${
+                      active ? "text-[#FBF9F5]/70" : "text-[#525E56]"
+                    }`}
+                  >
+                    {step.duration}
+                  </span>
+                </div>
+                <p className="font-serif-display text-lg font-semibold leading-snug">
+                  {step.title}
+                </p>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Active Step Card */}
+        <div className="rounded-3xl bg-[#FBF9F5] border border-[#E6DFD1] p-8 md:p-12 shadow-xs">
+          <div className="max-w-3xl space-y-4 mb-8">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#B88A44]">
+              Stage 0{current.id} · {current.duration}
+            </span>
+            <h3 className="font-serif-display text-3xl font-semibold text-[#14261C]">
+              {current.title}
+            </h3>
+            <p className="text-base text-[#525E56] leading-relaxed">
+              {current.description}
             </p>
           </div>
 
-          {/* Process Details */}
-          <div className="grid md:grid-cols-2 gap-6">
-            {processSteps[activeStep].details.map((detail, idx) => (
-              <div 
-                key={idx}
-                className="flex items-start gap-3 p-4 rounded-lg"
-                style={{ backgroundColor: '#edfeee' }}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {current.details.map((detail) => (
+              <div
+                key={detail}
+                className="flex items-center gap-3 px-4 py-3.5 rounded-xl bg-[#E8F2EC] border border-[#1B6B42]/15 text-sm font-medium text-[#14261C]"
               >
-                <div className="w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0" style={{ backgroundColor: '#1fa951' }}></div>
-                <span className="font-normal" style={{ color: '#1d1f10' }}>{detail}</span>
+                <span className="w-2 h-2 rounded-full bg-[#1B6B42] shrink-0" />
+                <span>{detail}</span>
               </div>
             ))}
           </div>
         </div>
-
       </div>
-    </div>
+    </section>
   );
 }
 

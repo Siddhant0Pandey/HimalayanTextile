@@ -1,105 +1,135 @@
 import React from "react";
 import { Link } from "react-router-dom";
-
-const blogPosts = [
-  {
-    id: 1,
-    title: "Weaving the Future: Smart Textiles and Sustainable Innovation",
-    date: "April 23, 2025",
-    author: "Admin",
-    image: "/assets/img/blog/textile01.jpg",
-    link: "/blog/textile01",
-  },
-  {
-    id: 2,
-    title: "Top Trends in the Textile Industry You Need to Know in 2025",
-    date: "April 10, 2025",
-    author: "Admin",
-    image: "/assets/img/blog/textile02.jpg",
-    link: "/blog/textile02",
-  },
-  {
-    id: 3,
-    title: "From Fiber to Fabric: Innovations in Textile Manufacturing",
-    date: "March 30, 2025",
-    author: "Admin",
-    image: "/assets/img/blog/textile03.jpg",
-    link: "/blog/textile03",
-  },
-  {
-    id: 4,
-    title: "Designing Tomorrow: How Technology is Shaping Textile Design",
-    date: "March 15, 2025",
-    author: "Admin",
-    image: "/assets/img/blog/textile04.jpg",
-    link: "/blog/textile04",
-  },
-  {
-    id: 5,
-    title: "Sustainability in Fashion: The Role of Eco-Friendly Textiles",
-    date: "February 28, 2025",
-    author: "Admin",
-    image: "/assets/img/blog/textile05.jpg",
-    link: "/blog/textile05",
-  },
-  {
-    id: 6,
-    title: "Global Trade in Textiles: Shifting to Green Supply  ",
-    date: "February 10, 2025",
-    author: "Admin",
-    image: "/assets/img/blog/textile06.jpg",
-    link: "/blog/textile06",
-  },
-];
+import { ArrowRight, Calendar, User } from "lucide-react";
+import { blogPosts } from "../data/journalPosts";
+import Reveal from "../common/Reveal";
 
 function JournalsContent() {
+  const [featuredPost, ...restPosts] = blogPosts;
+
   return (
-    <section className="bg-gray-100 py-16">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {blogPosts.map((post, index) => (
-            <div
-              key={post.id}
-              className={`bg-white rounded-lg overflow-hidden shadow transform transition duration-300 ease-in-out hover:scale-105 hover:shadow-xl animate-fadeIn`}
-              style={{
-                animationDelay: `${index * 100}ms`,
-                animationFillMode: "both",
-              }}
-            >
-              <img
-                src={post.image}
-                alt={post.title}
-                className="w-full h-56 object-cover"
-              />
-              <div className="p-6">
-                <div className="flex items-center text-sm text-gray-500 space-x-4 mb-3">
-                  <span className="flex items-center">
-                    <i className="fas fa-user mr-1 text-gray-400"></i>
-                    {post.author}
+    <section className="py-20 md:py-24 bg-[#FBF9F5]">
+      <div className="editorial-container space-y-14">
+        {/* Featured Story */}
+        {featuredPost && (
+          <Reveal>
+            <article className="rounded-3xl bg-[#F3EFE6] border border-[#E6DFD1] overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-sm">
+              <div className="lg:col-span-6 aspect-[16/10] lg:aspect-auto bg-[#E6DFD1] overflow-hidden">
+                <img
+                  src={featuredPost.image}
+                  alt={featuredPost.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              <div className="lg:col-span-6 p-8 md:p-12 flex flex-col justify-between space-y-6">
+                <div className="space-y-4">
+                  <span className="inline-block px-3 py-1 rounded-full bg-[#E8F2EC] text-[#1B6B42] text-xs uppercase tracking-[0.18em] font-semibold">
+                    Featured Article
                   </span>
-                  <span className="flex items-center">
-                    <i className="far fa-calendar-alt mr-1 text-gray-400"></i>
-                    {post.date}
-                  </span>
+
+                  <div className="flex flex-wrap items-center gap-4 text-xs text-[#525E56]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <User className="w-3.5 h-3.5 text-[#B88A44]" aria-hidden="true" />
+                      {featuredPost.author}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Calendar className="w-3.5 h-3.5 text-[#B88A44]" aria-hidden="true" />
+                      {featuredPost.date}
+                    </span>
+                  </div>
+
+                  <h2 className="font-serif-display text-3xl md:text-4xl font-semibold text-[#14261C] leading-tight">
+                    <Link
+                      to={featuredPost.link}
+                      className="hover:text-[#1B6B42] transition-colors"
+                    >
+                      {featuredPost.title}
+                    </Link>
+                  </h2>
+
+                  <p className="text-sm md:text-base text-[#525E56] leading-relaxed">
+                    {featuredPost.titleShortDescription}
+                  </p>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-800 mb-4 hover:text-[#1fa951]">
-                  <Link to={post.link}>{post.title}</Link>
-                </h3>
+
+                <div>
+                  <Link
+                    to={featuredPost.link}
+                    className="group inline-flex items-center gap-2 bg-[#14261C] text-[#FBF9F5] px-6 py-3 rounded-full text-sm font-medium hover:bg-[#1B6B42] transition-colors"
+                  >
+                    <span>Read Full Article</span>
+                    <ArrowRight
+                      className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </div>
+              </div>
+            </article>
+          </Reveal>
+        )}
+
+        {/* Remaining Articles */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          {restPosts.map((post, index) => (
+            <Reveal key={post.id} delay={(index % 3) * 70}>
+              <article className="group h-full bg-[#F3EFE6] border border-[#E6DFD1] rounded-2xl overflow-hidden flex flex-col shadow-xs hover:shadow-md transition-shadow">
                 <Link
                   to={post.link}
-                  className="text-[#1fa951] font-medium hover:underline inline-flex items-center"
+                  className="aspect-[16/10] overflow-hidden bg-[#E6DFD1] block"
                 >
-                  Read More
-                  <i className="ti-angle-right ml-2"></i>
+                  <img
+                    src={post.image}
+                    alt={post.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
                 </Link>
-              </div>
-            </div>
-          ))}
-        </div>
 
-        {/* Optional Pagination */}
-        <div className="flex justify-center mt-10">
-          {/* Pagination disabled for now */}
+                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-4 text-xs text-[#525E56]">
+                      <span className="inline-flex items-center gap-1.5">
+                        <User className="w-3.5 h-3.5 text-[#B88A44]" aria-hidden="true" />
+                        {post.author}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <Calendar className="w-3.5 h-3.5 text-[#B88A44]" aria-hidden="true" />
+                        {post.date}
+                      </span>
+                    </div>
+
+                    <h3 className="font-serif-display text-2xl font-semibold text-[#14261C] leading-snug">
+                      <Link
+                        to={post.link}
+                        className="hover:text-[#1B6B42] transition-colors"
+                      >
+                        {post.title}
+                      </Link>
+                    </h3>
+
+                    <p className="text-sm text-[#525E56] line-clamp-3 leading-relaxed">
+                      {post.titleShortDescription}
+                    </p>
+                  </div>
+
+                  <div className="pt-2">
+                    <Link
+                      to={post.link}
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#1B6B42] hover:text-[#14261C] transition-colors"
+                    >
+                      <span>Read More</span>
+                      <ArrowRight
+                        className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

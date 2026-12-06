@@ -1,63 +1,48 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 
 const FiberCard = ({ imageSrc, title, description, index, link }) => {
-  const [isHovered, setIsHovered] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsVisible(true), 100 * index);
-    return () => clearTimeout(timer);
-  }, [index]);
-
-  const isExternal = link?.startsWith("http");
-
   return (
-    <div
-      className={`relative bg-white shadow-lg overflow-hidden cursor-pointer w-full h-96 rounded-lg transition-all duration-700 transform ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
-      }`}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      {isHovered && (
-        <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/30 to-white/0 z-10 animate-shine" />
-      )}
-
-      <figure className={`h-full w-full overflow-hidden transition-all duration-500 ${isHovered ? "scale-105" : ""}`}>
+    <article className="group h-full bg-[#F3EFE6] border border-[#E6DFD1] rounded-2xl overflow-hidden flex flex-col shadow-xs hover:shadow-md transition-all">
+      <div className="relative aspect-[4/3] overflow-hidden bg-[#E6DFD1]">
         <img
           src={imageSrc}
           alt={title}
-          className="w-full h-full object-cover transition-all duration-700"
+          loading="lazy"
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
-      </figure>
+        <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#14261C]/90 text-[#FBF9F5] font-mono text-xs">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+      </div>
 
-      <div
-        className={`absolute bottom-0 left-0 w-full bg-white bg-opacity-90 p-6 transition-all duration-500 transform ${
-          isHovered ? "translate-y-0 opacity-100" : "translate-y-full opacity-0"
-        }`}
-      >
-        <h2 className={`text-xl font-bold text-[#1fa951] mb-2 transition-all duration-300 ${isHovered ? "translate-x-0" : "-translate-x-4"}`}>
-          {title}
-        </h2>
-        <p className={`text-sm text-gray-700 transition-all duration-500 delay-100 ${isHovered ? "opacity-100" : "opacity-0"}`}>
-          {description}
-        </p>
+      <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+        <div>
+          <h3 className="font-serif-display text-2xl font-semibold text-[#14261C] mb-2">
+            {title}
+          </h3>
+          <p className="text-sm text-[#525E56] leading-relaxed">
+            {description}
+          </p>
+        </div>
+
         {link && (
-          <div className="mt-3 text-right">
+          <div className="pt-2">
             <Link
               to={link}
-              {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className={`inline-block bg-[#1fa951] hover:bg-[#178c42] text-white font-medium py-1.5 px-4 rounded text-sm transition-transform duration-300 ${
-                isHovered ? "scale-105" : "scale-100"
-              }`}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#1B6B42] hover:text-[#14261C] transition-colors"
             >
-              Learn More
+              <span>View Creation Process</span>
+              <ArrowRight
+                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </Link>
           </div>
         )}
       </div>
-    </div>
+    </article>
   );
 };
 
