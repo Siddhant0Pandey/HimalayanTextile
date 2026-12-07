@@ -1,11 +1,5 @@
 import React from "react";
-import { ArrowUpRight } from "lucide-react";
-import {
-  FaFacebookF,
-  FaInstagram,
-  FaLinkedinIn,
-  FaXTwitter,
-} from "react-icons/fa6";
+import { FaFacebookF, FaInstagram } from "react-icons/fa6";
 import Reveal from "../../common/Reveal";
 
 const OurBrandMain = () => {
@@ -29,14 +23,20 @@ const OurBrandMain = () => {
               </span>
               <div className="flex items-center gap-3">
                 {[
-                  { icon: <FaFacebookF className="w-4 h-4" aria-hidden="true" />, label: "Facebook" },
-                  { icon: <FaInstagram className="w-4 h-4" aria-hidden="true" />, label: "Instagram" },
-                  { icon: <FaLinkedinIn className="w-4 h-4" aria-hidden="true" />, label: "LinkedIn" },
-                  { icon: <FaXTwitter className="w-4 h-4" aria-hidden="true" />, label: "X" },
-                ].map(({ icon, label }) => (
+                  {
+                    icon: <FaFacebookF className="w-4 h-4" aria-hidden="true" />,
+                    label: "Facebook",
+                    href: "https://www.facebook.com/dangiz.official",
+                  },
+                  {
+                    icon: <FaInstagram className="w-4 h-4" aria-hidden="true" />,
+                    label: "Instagram",
+                    href: "https://www.instagram.com/dangiz.official/",
+                  },
+                ].map(({ icon, label, href }) => (
                   <a
                     key={label}
-                    href="https://dangiz.com/"
+                    href={href}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Dangiz on ${label}`}
@@ -65,18 +65,6 @@ const OurBrandMain = () => {
               sustainability, Dangiz aims to bring meaningful, everyday
               solutions that positively impact lives and the planet.
             </p>
-
-            <div>
-              <a
-                href="https://dangiz.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#14261C] hover:bg-[#1B6B42] text-[#FBF9F5] px-7 py-3.5 rounded-full font-medium text-sm transition-colors"
-              >
-                <span>Visit dangiz.com</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </div>
 
             <div className="grid grid-cols-2 gap-4 pt-4">
               <div className="row-span-2 aspect-[3/4] rounded-2xl overflow-hidden border border-[#E6DFD1] bg-[#F3EFE6]">
