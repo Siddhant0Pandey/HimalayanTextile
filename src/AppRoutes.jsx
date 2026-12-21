@@ -1,28 +1,30 @@
 import { Routes, Route, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { lazy, useEffect } from "react";
 import Layout from "./components/Layout";
 import NoPage from "./components/NoPage";
-import About from "./pages/About";
-import Fibers from "./pages/Fibers";
 import Home from "./pages/Home";
-import Yarn from "./pages/Yarn";
-import OurStory from "./pages/OurStory";
-import Contact from "./pages/Contact";
-import Sustainable from "./pages/Sustainable";
-import Fabric from "./pages/Fabric";
-import Journals from "./pages/Journals";
 
-import Nettle from "./components/Fiber/Products/Nettle";
-import HempTextile from "./components/Fiber/Products/HempTextile";
-import OurBrand from "./components/About/OurBrand/OurBrand";
-import CottonTextile from "./components/Fiber/Products/CottonTextile";
-import FlaxTextile from "./components/Fiber/Products/FlaxTextile";
-import JuteTextile from "./components/Fiber/Products/JuteTextile";
-import SilkTextile from "./components/Fiber/Products/SilkTextile";
-import CactusTextile from "./components/Fiber/Products/CactusTextile";
-import BanaanaFiber from "./components/Fiber/Products/BananaFiber";
-import WoolFiber from "./components/Fiber/Products/WoolFiber";
-import JournalsDetails from "./components/Journals/JournalsDetails";
+// Every page but Home loads on demand, so first visit only downloads Home.
+const About = lazy(() => import("./pages/About"));
+const Fibers = lazy(() => import("./pages/Fibers"));
+const Yarn = lazy(() => import("./pages/Yarn"));
+const OurStory = lazy(() => import("./pages/OurStory"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Sustainable = lazy(() => import("./pages/Sustainable"));
+const Fabric = lazy(() => import("./pages/Fabric"));
+const Journals = lazy(() => import("./pages/Journals"));
+
+const Nettle = lazy(() => import("./components/Fiber/Products/Nettle"));
+const HempTextile = lazy(() => import("./components/Fiber/Products/HempTextile"));
+const OurBrand = lazy(() => import("./components/About/OurBrand/OurBrand"));
+const CottonTextile = lazy(() => import("./components/Fiber/Products/CottonTextile"));
+const FlaxTextile = lazy(() => import("./components/Fiber/Products/FlaxTextile"));
+const JuteTextile = lazy(() => import("./components/Fiber/Products/JuteTextile"));
+const SilkTextile = lazy(() => import("./components/Fiber/Products/SilkTextile"));
+const CactusTextile = lazy(() => import("./components/Fiber/Products/CactusTextile"));
+const BanaanaFiber = lazy(() => import("./components/Fiber/Products/BananaFiber"));
+const WoolFiber = lazy(() => import("./components/Fiber/Products/WoolFiber"));
+const JournalsDetails = lazy(() => import("./components/Journals/JournalsDetails"));
 
 const PAGE_TITLES = {
   "/": "Himalayan Textile Industries | Natural Fibres, Yarns & Fabrics",

@@ -1,4 +1,5 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { useInView } from "react-intersection-observer";
 import { Pause, Play, ChevronLeft, ChevronRight } from "lucide-react";
 import { sectionsData } from "../data/sectionsData";
 import Reveal from "../common/Reveal";
@@ -6,26 +7,27 @@ import Reveal from "../common/Reveal";
 export default function HeroSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
+  const [shouldLoad, setShouldLoad] = useState(false);
   const videoRef = useRef(null);
+  // Videos are 2–47 MB each: fetch only once the section is near, and pause it off-screen.
+  const { ref: sectionRef, inView } = useInView({ rootMargin: "300px 0px" });
 
   const activeItem = sectionsData[activeIndex];
+
+  useEffect(() => {
+    if (inView) setShouldLoad(true);
+    const video = videoRef.current;
+    if (!video) return;
+    if (inView && isPlaying) video.play().catch(() => {});
+    else video.pause();
+  }, [inView, isPlaying, activeIndex, shouldLoad]);
 
   const handleSelect = (idx) => {
     setActiveIndex(idx);
     setIsPlaying(true);
   };
 
-  const togglePlayback = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      video.play();
-      setIsPlaying(true);
-    } else {
-      video.pause();
-      setIsPlaying(false);
-    }
-  };
+  const togglePlayback = () => setIsPlaying((playing) => !playing);
 
   const handlePrev = () => {
     handleSelect((activeIndex - 1 + sectionsData.length) % sectionsData.length);
@@ -36,7 +38,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="bg-[#14261C] text-[#FBF9F5] py-20 md:py-28">
+    <section ref={sectionRef} className="bg-[#14261C] text-[#FBF9F5] py-20 md:py-28">
       <div className="editorial-container">
         <Reveal>
           <div className="max-w-3xl mb-12 md:mb-16">
@@ -118,14 +120,13 @@ export default function HeroSection() {
                 <video
                   ref={videoRef}
                   key={activeItem.videoSrc}
-                  autoPlay={isPlaying}
+                  src={shouldLoad ? activeItem.videoSrc : undefined}
+                  preload={shouldLoad ? "auto" : "none"}
                   loop
                   muted
                   playsInline
                   className="w-full h-full object-cover"
-                >
-                  <source src={activeItem.videoSrc} type="video/mp4" />
-                </video>
+                />
                 <div
                   className="absolute inset-0 bg-gradient-to-t from-[#0D1912] via-transparent to-black/25 pointer-events-none"
                   aria-hidden="true"
