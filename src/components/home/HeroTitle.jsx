@@ -98,7 +98,11 @@ export default function HeroTitle() {
             <div className="col-span-7">
               <div className="aspect-[3/4] rounded-[2rem] overflow-hidden border border-[#E6DFD1] shadow-[0_24px_60px_rgba(20,38,28,0.12)] bg-[#F3EFE6]">
                 <img
-                  src="/assets/img/hero-section.jpg"
+                  src="/assets/img/hero-section-1200.webp"
+                  srcSet="/assets/img/hero-section-640.webp 640w, /assets/img/hero-section-1200.webp 1200w"
+                  sizes="(min-width: 1024px) 560px, 105vw"
+                  width={1200}
+                  height={801}
                   alt="Natural Himalayan textile weaving craftsmanship"
                   fetchPriority="high"
                   className="w-full h-full object-cover"
@@ -108,7 +112,11 @@ export default function HeroTitle() {
             <div className="col-span-5 space-y-4">
               <div className="aspect-[4/5] rounded-2xl overflow-hidden border border-[#E6DFD1] shadow-lg bg-[#F3EFE6]">
                 <img
-                  src="/assets/img/yarn/yarns.jpg"
+                  src="/assets/img/yarn/yarns-800.webp"
+                  srcSet="/assets/img/yarn/yarns-480.webp 480w, /assets/img/yarn/yarns-800.webp 800w"
+                  sizes="(min-width: 1024px) 370px, 55vw"
+                  width={800}
+                  height={533}
                   alt="Hand-spun natural Himalayan yarns"
                   className="w-full h-full object-cover"
                 />
