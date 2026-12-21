@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export const useScrollNavigation = ({ 
   containerRef, 
@@ -14,7 +14,7 @@ export const useScrollNavigation = ({
   // ✅ New: Control whether section is fully in view
   const [canScrollNext, setCanScrollNext] = useState(true);
 
-  const handleScroll = (direction) => {
+  const handleScroll = useCallback((direction) => {
     // ✅ Only allow scroll if fully visible
     if (isScrolling.current || !canScrollNext) return;
 
@@ -32,7 +32,7 @@ export const useScrollNavigation = ({
     setTimeout(() => {
       isScrolling.current = false;
     }, 800); // adjust for transition time
-  };
+  }, [canScrollNext, currentSection, totalSections, setCurrentSection]);
 
   // ✅ New: Observe current section's full visibility
   useEffect(() => {
@@ -57,7 +57,7 @@ export const useScrollNavigation = ({
     if (target) observer.observe(target);
 
     return () => observer.disconnect();
-  }, [currentSection]);
+  }, [containerRef, currentSection]);
 
   // Wheel event
   useEffect(() => {
@@ -84,7 +84,7 @@ export const useScrollNavigation = ({
       container.addEventListener('wheel', handleWheel, { passive: false });
       return () => container.removeEventListener('wheel', handleWheel);
     }
-  }, [currentSection, totalSections, canScrollNext]);
+  }, [containerRef, currentSection, totalSections, handleScroll]);
 
   // Touch events
   useEffect(() => {
@@ -127,7 +127,7 @@ export const useScrollNavigation = ({
         container.removeEventListener('touchend', handleTouchEnd);
       };
     }
-  }, [currentSection, totalSections, canScrollNext]);
+  }, [containerRef, currentSection, totalSections, handleScroll]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -143,5 +143,5 @@ export const useScrollNavigation = ({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [currentSection, canScrollNext]);
+  }, [handleScroll]);
 };
