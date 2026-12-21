@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export default function HeroTitle() {
   return (
@@ -28,7 +28,6 @@ export default function HeroTitle() {
           {/* Editorial Copy */}
           <div className="lg:col-span-7 space-y-6 animate-editorial-in">
             <div className="inline-flex items-center gap-2 max-w-full px-4 py-1.5 rounded-full bg-[#E8F2EC] border border-[#1B6B42]/20 text-[#14261C] text-[10px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.2em]">
-              <Sparkles className="w-3.5 h-3.5 text-[#1B6B42]" aria-hidden="true" />
               <span>Welcome to the Himalayas</span>
             </div>
 

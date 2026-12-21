@@ -1,5 +1,5 @@
 import React from "react";
-import { Leaf, Droplets, Wind, Sparkles } from "lucide-react";
+import { Leaf, Droplets, Wind, Layers } from "lucide-react";
 import Reveal from "../common/Reveal";
 
 const processSteps = [
@@ -32,7 +32,7 @@ const processSteps = [
     image: "/assets/img/fabric/fabric.png",
     story:
       "Master weavers craft sustainable textiles using generations of inherited wisdom.",
-    icon: Sparkles,
+    icon: Layers,
     step: "04",
   },
 ];

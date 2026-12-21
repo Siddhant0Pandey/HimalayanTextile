@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Compass, Eye, Leaf, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, Compass, Eye, Leaf, Recycle, ShieldCheck } from "lucide-react";
 import Reveal from "../common/Reveal";
 
 const missionPoints = [
@@ -16,7 +16,7 @@ const visionItems = [
     description: "We source textiles that are biodegradable and recyclable.",
   },
   {
-    icon: Sparkles,
+    icon: Recycle,
     title: "Sustainable Production",
     description: "Our production process reduces water and energy waste.",
   },

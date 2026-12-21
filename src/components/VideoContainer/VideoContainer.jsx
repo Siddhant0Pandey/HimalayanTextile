@@ -99,7 +99,7 @@ export default function VideoContainer({ videoSrc, isVisible, delay, type, fullW
                     willChange: 'transform'
                   }}
                 >
-                  {type === "problem" ? "⚠️" : type === "solution" ? "🌱" : "✨"}
+                  {type === "problem" ? "⚠️" : type === "solution" ? "🌱" : "🌾"}
                 </motion.div>
               </div>
               
