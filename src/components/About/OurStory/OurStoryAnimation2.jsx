@@ -38,6 +38,7 @@ const OurStoryAnimation2 = () => {
 
   useLayoutEffect(() => {
     let motionTween;
+    const carEl = carRef.current;
 
     const initAnimation = async () => {
       await waitForImageLoad();
@@ -97,7 +98,7 @@ const OurStoryAnimation2 = () => {
         motionTween.scrollTrigger?.kill();
         motionTween.kill();
       }
-      gsap.killTweensOf(carRef.current);
+      gsap.killTweensOf(carEl);
     };
   }, [isMobile]);
 
