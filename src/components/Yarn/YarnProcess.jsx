@@ -78,9 +78,6 @@ function YarnProcess() {
       <div className="editorial-container">
         <Reveal>
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold mb-3">
-              5-Stage Workflow
-            </p>
             <h2 className="font-serif-display text-[clamp(2.25rem,4.5vw,3.5rem)] font-semibold text-[#14261C] mb-3">
               From Fiber to Yarn
             </h2>
@@ -106,7 +103,7 @@ function YarnProcess() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveStep(index)}
-                className={`text-left p-4 rounded-2xl border transition-all cursor-pointer ${
+                className={`text-left p-4 rounded-md border transition-all cursor-pointer ${
                   active
                     ? "bg-[#14261C] text-[#FBF9F5] border-[#14261C] shadow-md"
                     : "bg-[#FBF9F5] text-[#18201B] border-[#E6DFD1] hover:border-[#1B6B42]"
@@ -137,9 +134,9 @@ function YarnProcess() {
         </div>
 
         {/* Active Step Card */}
-        <div className="rounded-3xl bg-[#FBF9F5] border border-[#E6DFD1] p-8 md:p-12 shadow-xs">
+        <div className="rounded-md bg-[#FBF9F5] border border-[#E6DFD1] p-8 md:p-12 shadow-xs">
           <div className="max-w-3xl space-y-4 mb-8">
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#B88A44]">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#865F20]">
               Stage 0{current.id} · {current.duration}
             </span>
             <h3 className="font-serif-display text-3xl font-semibold text-[#14261C]">
@@ -154,7 +151,7 @@ function YarnProcess() {
             {current.details.map((detail) => (
               <div
                 key={detail}
-                className="flex items-center gap-3 px-4 py-3.5 rounded-xl bg-[#E8F2EC] border border-[#1B6B42]/15 text-sm font-medium text-[#14261C]"
+                className="flex items-center gap-3 px-4 py-3.5 rounded-md bg-[#E8F2EC] border border-[#1B6B42]/15 text-sm font-medium text-[#14261C]"
               >
                 <span className="w-2 h-2 rounded-full bg-[#1B6B42] shrink-0" />
                 <span>{detail}</span>

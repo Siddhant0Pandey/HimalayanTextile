@@ -25,7 +25,6 @@ const timelineData = [
       "Started handwoven fabric production, employing and empowering over 50 local women in rural Nepal.",
     image: "/assets/img/handloom.jpg",
     corridor: {
-      eyebrow: "Logistics Milestone",
       title: "Rolpa Hills to Kathmandu Valley",
       fromImg: "/assets/img/map-of-rolpa.png",
       fromLabel: "Rolpa & Rukum",
@@ -46,7 +45,6 @@ const timelineData = [
     description:
       "Launched exports of yarn and handloom fabric to India, marking the first step into international trade.",
     corridor: {
-      eyebrow: "Cross-Border Expansion",
       title: "Nepal to India Trade Corridor",
       fromImg: "/Maps/nep.png",
       fromLabel: "Nepal Production",
@@ -68,9 +66,6 @@ const OurStoryTimeline = () => {
       <div className="editorial-container space-y-20">
         <Reveal>
           <div className="max-w-3xl">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold mb-3">
-              Three Decades of Craft
-            </p>
             <h2 className="font-serif-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold text-[#14261C] leading-tight">
               Milestones Along the Himalayan Loom
             </h2>
@@ -81,7 +76,7 @@ const OurStoryTimeline = () => {
           {timelineData.map((item, idx) => (
             <div key={item.year} className="space-y-10">
               <Reveal delay={idx * 40}>
-                <article className="rounded-3xl bg-[#F3EFE6] border border-[#E6DFD1] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <article className="rounded-md bg-[#F3EFE6] border border-[#E6DFD1] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                   <div className={item.image ? "lg:col-span-6 space-y-4" : "lg:col-span-12 space-y-4 max-w-3xl"}>
                     <span className="font-serif-display text-5xl md:text-6xl font-semibold text-[#1B6B42] block leading-none">
                       {item.year}
@@ -96,7 +91,7 @@ const OurStoryTimeline = () => {
 
                   {item.image && (
                     <div className="lg:col-span-6">
-                      <div className="aspect-[16/10] rounded-2xl overflow-hidden border border-[#E6DFD1] bg-[#E6DFD1]">
+                      <div className="aspect-[16/10] rounded-md overflow-hidden border border-[#E6DFD1] bg-[#E6DFD1]">
                         <img
                           src={item.image}
                           alt={`${item.year} — ${item.title}`}
@@ -111,11 +106,8 @@ const OurStoryTimeline = () => {
 
               {item.corridor && (
                 <Reveal>
-                  <div className="rounded-2xl bg-[#14261C] text-[#FBF9F5] p-6 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                  <div className="rounded-md bg-[#14261C] text-[#FBF9F5] p-6 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                     <div className="md:col-span-4 space-y-1.5">
-                      <p className="text-[11px] uppercase tracking-[0.22em] text-[#B88A44] font-semibold">
-                        {item.corridor.eyebrow}
-                      </p>
                       <h4 className="font-serif-display text-2xl font-semibold">
                         {item.corridor.title}
                       </h4>
@@ -163,10 +155,7 @@ const OurStoryTimeline = () => {
 
         {/* Closing Statement */}
         <Reveal>
-          <div className="rounded-3xl bg-[#14261C] text-[#FBF9F5] p-10 md:p-16 text-center space-y-4">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold">
-              Looking Forward
-            </p>
+          <div className="rounded-md bg-[#14261C] text-[#FBF9F5] p-10 md:p-16 text-center space-y-4">
             <h3 className="font-serif-display text-3xl md:text-5xl font-semibold">
               The Journey Continues
             </h3>

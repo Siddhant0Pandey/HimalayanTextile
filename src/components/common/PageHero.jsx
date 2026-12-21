@@ -2,7 +2,6 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 export default function PageHero({
-  eyebrow,
   title,
   subtitle,
   imageSrc,
@@ -16,20 +15,20 @@ export default function PageHero({
           src={imageSrc}
           alt={imageAlt}
           fetchPriority="high"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-50"
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
       )}
 
-      {/* Layered atmospheric scrim for editorial legibility */}
+      {/* Photo at full strength; dark fade only behind the title at the bottom */}
       <div
-        className="absolute inset-0 bg-gradient-to-t from-[#0D1912] via-[#14261C]/65 to-[#0D1912]/40"
+        className="absolute inset-0 bg-gradient-to-t from-[#0D1912]/95 via-[#0D1912]/75 via-55% to-[#0D1912]/10"
         aria-hidden="true"
       />
 
       <div className="relative z-10 editorial-container py-14 md:py-20">
         {breadcrumbs.length > 0 && (
           <nav aria-label="Breadcrumb" className="mb-5">
-            <ol className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#FBF9F5]/70">
+            <ol className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#FBF9F5]/85">
               {breadcrumbs.map((crumb, index) => (
                 <li key={crumb.label} className="inline-flex items-center gap-2">
                   {index > 0 && <span aria-hidden="true">/</span>}
@@ -41,7 +40,7 @@ export default function PageHero({
                       {crumb.label}
                     </Link>
                   ) : (
-                    <span className="text-[#B88A44]">{crumb.label}</span>
+                    <span className="text-[#FBF9F5] font-semibold" aria-current="page">{crumb.label}</span>
                   )}
                 </li>
               ))}
@@ -49,11 +48,6 @@ export default function PageHero({
           </nav>
         )}
 
-        {eyebrow && (
-          <p className="text-xs md:text-sm uppercase tracking-[0.24em] text-[#B88A44] font-semibold mb-3">
-            {eyebrow}
-          </p>
-        )}
 
         <h1 className="font-serif-display text-[clamp(2.5rem,5.5vw,4.75rem)] font-semibold leading-[1.04] text-[#FBF9F5] max-w-4xl">
           {title}

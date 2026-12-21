@@ -43,14 +43,11 @@ export default function ProcessSection() {
       <div className="editorial-container">
         <Reveal>
           <div className="text-center max-w-3xl mx-auto mb-14 md:mb-16">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold mb-3">
-              Our Craft Lineage
-            </p>
             <h2 className="font-serif-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold text-[#14261C] leading-tight">
               From Mountain to Market
             </h2>
             <p className="mt-3 text-[#525E56] text-base md:text-lg">
-              A journey through ancient wisdom and modern sustainability
+              How raw fibre becomes finished fabric, in four steps.
             </p>
           </div>
         </Reveal>
@@ -60,7 +57,7 @@ export default function ProcessSection() {
             const StepIcon = step.icon;
             return (
               <Reveal key={step.name} delay={index * 90} className="h-full">
-                <article className="group h-full bg-[#FBF9F5] border border-[#E6DFD1] rounded-2xl overflow-hidden flex flex-col shadow-xs hover:shadow-md transition-shadow">
+                <article className="group h-full bg-[#FBF9F5] border border-[#E6DFD1] rounded-md overflow-hidden flex flex-col shadow-xs hover:shadow-md transition-shadow">
                   <div className="relative aspect-[4/3] overflow-hidden bg-[#E6DFD1]">
                     <img
                       src={step.image}

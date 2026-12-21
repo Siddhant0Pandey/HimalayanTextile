@@ -35,9 +35,6 @@ const Certifications = () => {
       <div className="editorial-container">
         <Reveal>
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold mb-3">
-              Verified Standards
-            </p>
             <h2 className="font-serif-display text-[clamp(2rem,4vw,3.25rem)] font-semibold">
               Our Certifications
             </h2>
@@ -47,7 +44,7 @@ const Certifications = () => {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
           {certifications.map((cert, index) => (
             <Reveal key={cert.name} delay={index * 70}>
-              <div className="h-full bg-[#FBF9F5] text-[#18201B] rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-md">
+              <div className="h-full bg-[#FBF9F5] text-[#18201B] rounded-md p-6 flex flex-col items-center justify-center text-center shadow-md">
                 <img
                   src={cert.logo}
                   alt={cert.name}

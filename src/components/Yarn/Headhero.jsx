@@ -8,11 +8,8 @@ export default function AnimatedHeadhero() {
     <section className="py-20 md:py-28 bg-[#FBF9F5] border-b border-[#E6DFD1]">
       <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <Reveal className="lg:col-span-6 space-y-6">
-          <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold">
-            Craft &amp; Origin
-          </p>
           <h2 className="font-serif-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.06] text-[#14261C]">
-            Why <span className="text-[#1B6B42]">Our Yarn?</span>
+            Why Our Yarn?
           </h2>
           <p className="text-base md:text-lg text-[#525E56] leading-relaxed">
             <strong className="text-[#1B6B42] font-semibold">
@@ -45,7 +42,7 @@ export default function AnimatedHeadhero() {
         </Reveal>
 
         <Reveal delay={100} className="lg:col-span-6 grid grid-cols-2 gap-4">
-          <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-[#E6DFD1] shadow-md bg-[#F3EFE6]">
+          <div className="relative aspect-[4/5] rounded-md overflow-hidden border border-[#E6DFD1] shadow-md bg-[#F3EFE6]">
             <img
               src="/assets/img/yarn/yarns.jpg"
               alt="Traditional Himalayan yarn skeins"
@@ -59,7 +56,7 @@ export default function AnimatedHeadhero() {
             </div>
           </div>
 
-          <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-[#E6DFD1] shadow-md bg-[#F3EFE6] mt-8">
+          <div className="relative aspect-[4/5] rounded-md overflow-hidden border border-[#E6DFD1] shadow-md bg-[#F3EFE6] mt-8">
             <img
               src="/assets/img/yarn/master.jpg"
               alt="Master artisan spinning yarn in Nepal"

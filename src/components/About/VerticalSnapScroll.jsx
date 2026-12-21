@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Compass, Eye, Leaf, Recycle, ShieldCheck } from "lucide-react";
+import { ArrowRight, Leaf, Recycle, ShieldCheck } from "lucide-react";
 import Reveal from "../common/Reveal";
 
 const missionPoints = [
@@ -34,11 +34,8 @@ export default function HorizontalSnapPanels() {
       <section className="py-20 md:py-28 bg-[#FBF9F5] border-b border-[#E6DFD1]">
         <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <Reveal className="lg:col-span-6 space-y-6">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold">
-              Since 1995 · Nepal
-            </p>
             <h2 className="font-serif-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.06] text-[#14261C]">
-              Himalayan <span className="text-[#1B6B42]">Textile</span>
+              Himalayan Textile
             </h2>
             <p className="text-base md:text-lg text-[#525E56] leading-relaxed">
               <strong className="text-[#14261C] font-semibold">
@@ -65,7 +62,7 @@ export default function HorizontalSnapPanels() {
           </Reveal>
 
           <Reveal delay={120} className="lg:col-span-6 grid grid-cols-2 gap-4">
-            <div className="aspect-[4/5] rounded-2xl overflow-hidden border border-[#E6DFD1] shadow-md bg-[#F3EFE6]">
+            <div className="aspect-[4/5] rounded-md overflow-hidden border border-[#E6DFD1] shadow-md bg-[#F3EFE6]">
               <img
                 src="/assets/img/yarn/yarns.jpg"
                 alt="Natural Himalayan spun yarns"
@@ -73,7 +70,7 @@ export default function HorizontalSnapPanels() {
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="aspect-[4/5] rounded-2xl overflow-hidden border border-[#E6DFD1] shadow-md bg-[#F3EFE6] mt-8">
+            <div className="aspect-[4/5] rounded-md overflow-hidden border border-[#E6DFD1] shadow-md bg-[#F3EFE6] mt-8">
               <img
                 src="/assets/img/fabric/main.jpg"
                 alt="Handloom artisans crafting sustainable textiles"
@@ -89,12 +86,6 @@ export default function HorizontalSnapPanels() {
       <section className="py-20 md:py-24 bg-[#F3EFE6] border-b border-[#E6DFD1]">
         <div className="editorial-container">
           <Reveal>
-            <div className="flex items-center gap-3 mb-4">
-              <Compass className="w-5 h-5 text-[#1B6B42]" aria-hidden="true" />
-              <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold">
-                Purpose &amp; Direction
-              </p>
-            </div>
             <h2 className="font-serif-display text-[clamp(2rem,4vw,3.25rem)] font-semibold text-[#14261C] mb-12">
               Our Mission
             </h2>
@@ -103,10 +94,7 @@ export default function HorizontalSnapPanels() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {missionPoints.map((text, idx) => (
               <Reveal key={idx} delay={idx * 90}>
-                <div className="h-full bg-[#FBF9F5] border border-[#E6DFD1] rounded-2xl p-7 flex flex-col justify-between shadow-xs">
-                  <span className="font-mono text-xs text-[#B88A44] mb-4 block">
-                    0{idx + 1}
-                  </span>
+                <div className="h-full bg-[#FBF9F5] border border-[#E6DFD1] rounded-md p-7 flex flex-col justify-between shadow-xs">
                   <p className="text-[#18201B] text-base leading-relaxed">
                     {text}
                   </p>
@@ -121,12 +109,6 @@ export default function HorizontalSnapPanels() {
       <section className="py-20 md:py-24 bg-[#FBF9F5] border-b border-[#E6DFD1]">
         <div className="editorial-container">
           <Reveal>
-            <div className="flex items-center gap-3 mb-4">
-              <Eye className="w-5 h-5 text-[#1B6B42]" aria-hidden="true" />
-              <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold">
-                Looking Ahead
-              </p>
-            </div>
             <h2 className="font-serif-display text-[clamp(2rem,4vw,3.25rem)] font-semibold text-[#14261C] mb-12">
               Our Vision
             </h2>
@@ -137,12 +119,10 @@ export default function HorizontalSnapPanels() {
               const Icon = item.icon;
               return (
                 <Reveal key={item.title} delay={idx * 90}>
-                  <div className="h-full bg-[#14261C] text-[#FBF9F5] rounded-2xl p-7 flex flex-col justify-between">
-                    <div className="w-11 h-11 rounded-xl bg-white/10 text-[#B88A44] flex items-center justify-center mb-6">
-                      <Icon className="w-5 h-5" aria-hidden="true" />
-                    </div>
+                  <div className="h-full bg-[#14261C] text-[#FBF9F5] rounded-md p-7 flex flex-col justify-between">
                     <div>
-                      <h3 className="font-serif-display text-2xl font-semibold mb-2">
+                      <h3 className="font-serif-display text-2xl font-semibold mb-2 flex items-center gap-2.5">
+                        <Icon className="w-5 h-5 shrink-0 text-[#B88A44]" aria-hidden="true" />
                         {item.title}
                       </h3>
                       <p className="text-sm text-[#FBF9F5]/80 leading-relaxed">

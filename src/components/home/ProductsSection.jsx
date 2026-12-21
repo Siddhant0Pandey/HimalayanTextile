@@ -52,9 +52,6 @@ export default function ProductsSection() {
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold mb-3">
-                Material Catalogue
-              </p>
               <h2 className="font-serif-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold text-[#14261C] leading-tight">
                 Pure Himalayan Materials
               </h2>
@@ -86,12 +83,9 @@ export default function ProductsSection() {
           </div>
         </Reveal>
 
-        <div className="rounded-3xl bg-[#F3EFE6] border border-[#E6DFD1] p-6 sm:p-10 lg:p-12">
+        <div className="rounded-md bg-[#F3EFE6] border border-[#E6DFD1] p-6 sm:p-10 lg:p-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-5 space-y-5">
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#1B6B42] font-semibold">
-                Category 0{activeTab + 1}
-              </span>
               <h3 className="font-serif-display text-3xl md:text-4xl font-semibold text-[#14261C]">
                 {current.category}
               </h3>
@@ -115,7 +109,7 @@ export default function ProductsSection() {
                 <Link
                   key={`${current.category}-${item.name}`}
                   to={current.to}
-                  className="group bg-[#FBF9F5] border border-[#E6DFD1] rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all"
+                  className="group bg-[#FBF9F5] border border-[#E6DFD1] rounded-md overflow-hidden shadow-xs hover:shadow-md transition-all"
                 >
                   <div className="aspect-square overflow-hidden bg-[#E6DFD1]">
                     <img

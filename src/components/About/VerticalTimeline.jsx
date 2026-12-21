@@ -56,9 +56,6 @@ export default function VerticalTimeline() {
       <div className="editorial-container">
         <Reveal>
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold mb-3">
-              Production Discipline
-            </p>
             <h2 className="font-serif-display text-[clamp(2.25rem,4.5vw,3.5rem)] font-semibold text-[#14261C]">
               Our Process
             </h2>
@@ -83,7 +80,7 @@ export default function VerticalTimeline() {
                     }`}
                   >
                     <div className="w-full md:w-[calc(50%-2rem)]">
-                      <article className="bg-[#FBF9F5] border border-[#E6DFD1] rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-shadow">
+                      <article className="bg-[#FBF9F5] border border-[#E6DFD1] rounded-md overflow-hidden shadow-xs hover:shadow-md transition-shadow">
                         <div className="aspect-[16/9] overflow-hidden bg-[#E6DFD1] relative">
                           <img
                             src={item.bgImage}

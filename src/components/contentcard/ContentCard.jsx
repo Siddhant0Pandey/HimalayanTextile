@@ -63,7 +63,7 @@ export default function ContentCard({
 
   if (stackedMode) {
     return (
-      <div className="relative h-full w-full overflow-hidden rounded-2xl shadow-2xl">
+      <div className="relative h-full w-full overflow-hidden rounded-md shadow-2xl">
      
         <VideoContainer 
           videoSrc={videoSrc} 

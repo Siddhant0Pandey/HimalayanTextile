@@ -68,10 +68,7 @@ export default function SustainabilityStory() {
 
       <div className="relative z-10 editorial-container space-y-12">
         <Reveal>
-          <div className="rounded-3xl bg-[#0D1912]/80 backdrop-blur-md border border-white/15 p-8 md:p-14 max-w-4xl mx-auto text-center space-y-6 shadow-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#B88A44]">
-              {current.eyebrow}
-            </p>
+          <div className="rounded-md bg-[#0D1912]/80 backdrop-blur-md border border-white/15 p-8 md:p-14 max-w-4xl mx-auto text-center space-y-6 shadow-2xl">
             <h2 className="font-serif-display text-[clamp(2rem,4.5vw,3.5rem)] font-semibold leading-tight text-[#FBF9F5]">
               {current.title}
             </h2>
@@ -115,7 +112,7 @@ export default function SustainabilityStory() {
                 key={chapter.eyebrow}
                 type="button"
                 onClick={() => setActive(idx)}
-                className={`text-left p-5 rounded-2xl border transition-all cursor-pointer ${
+                className={`text-left p-5 rounded-md border transition-all cursor-pointer ${
                   isSelected
                     ? "bg-[#FBF9F5] text-[#14261C] border-[#FBF9F5]"
                     : "bg-white/6 text-[#FBF9F5]/85 border-white/10 hover:bg-white/12"
@@ -123,7 +120,7 @@ export default function SustainabilityStory() {
               >
                 <span
                   className={`font-mono text-[11px] block mb-1 ${
-                    isSelected ? "text-[#1B6B42]" : "text-[#B88A44]"
+                    isSelected ? "text-[#1B6B42]" : "text-[#C99B55]"
                   }`}
                 >
                   {chapter.eyebrow}

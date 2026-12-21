@@ -36,15 +36,11 @@ const GoodnessSection = () => {
       <div className="editorial-container">
         <Reveal>
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold mb-3">
-              Fibre Standards
-            </p>
             <h2 className="font-serif-display text-[clamp(2rem,4vw,3.25rem)] font-semibold text-[#14261C] mb-3">
-              Our Commitment to Goodness
+              How we work
             </h2>
             <p className="text-base text-[#525E56]">
-              We&apos;re proud to follow sustainable and ethical practices at
-              every step.
+              Four principles behind every fibre we process.
             </p>
           </div>
         </Reveal>

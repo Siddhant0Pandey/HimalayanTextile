@@ -5,12 +5,9 @@ function OurStoryFounderMsg() {
   return (
     <section className="py-20 md:py-28 bg-[#F3EFE6]">
       <div className="editorial-container">
-        <div className="rounded-3xl bg-[#FBF9F5] border border-[#E6DFD1] p-8 sm:p-12 lg:p-16 shadow-sm">
+        <div className="rounded-md bg-[#FBF9F5] border border-[#E6DFD1] p-8 sm:p-12 lg:p-16 shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <Reveal className="lg:col-span-7 space-y-5">
-              <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold">
-                Leadership Letter
-              </p>
               <h2 className="font-serif-display text-[clamp(2rem,4vw,3.25rem)] font-semibold text-[#14261C]">
                 Chairman&apos;s Note
               </h2>
@@ -51,7 +48,7 @@ function OurStoryFounderMsg() {
             </Reveal>
 
             <Reveal delay={100} className="lg:col-span-5">
-              <div className="aspect-[4/5] rounded-2xl overflow-hidden border border-[#E6DFD1] shadow-lg bg-[#F3EFE6]">
+              <div className="aspect-[4/5] rounded-md overflow-hidden border border-[#E6DFD1] shadow-lg bg-[#F3EFE6]">
                 <img
                   src="/assets/img/Chairman's & Ceo.jpg"
                   alt="Baburam Dangi, Chairman & CEO of Himalayan Textile Industries"

@@ -74,7 +74,7 @@ function JournalsDetails() {
         </header>
 
         {/* Hero Image */}
-        <div className="aspect-[16/9] rounded-3xl overflow-hidden border border-[#E6DFD1] shadow-md bg-[#F3EFE6] mb-12">
+        <div className="aspect-[16/9] rounded-md overflow-hidden border border-[#E6DFD1] shadow-md bg-[#F3EFE6] mb-12">
           <img
             src={blog.image}
             alt={blog.title}
@@ -124,7 +124,7 @@ function JournalsDetails() {
               <Link
                 key={item.id}
                 to={item.link}
-                className="group bg-[#F3EFE6] border border-[#E6DFD1] rounded-2xl overflow-hidden hover:shadow-md transition-shadow"
+                className="group bg-[#F3EFE6] border border-[#E6DFD1] rounded-md overflow-hidden hover:shadow-md transition-shadow"
               >
                 <div className="aspect-[16/10] overflow-hidden bg-[#E6DFD1]">
                   <img

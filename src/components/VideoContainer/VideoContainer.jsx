@@ -156,7 +156,7 @@ export default function VideoContainer({ videoSrc, isVisible, delay, type, fullW
   return (
     <div className="absolute h-screen w-full left-0 top-0 -z-10">
       <motion.div
-        className="relative rounded-2xl overflow-hidden shadow-2xl h-full"
+        className="relative rounded-md overflow-hidden shadow-2xl h-full"
         initial={{ opacity: 0, scale: 0.9, rotateY: -10 }}
         animate={{ 
           opacity: isVisible ? 1 : 0, 
@@ -241,7 +241,7 @@ export default function VideoContainer({ videoSrc, isVisible, delay, type, fullW
         
         {/* Simplified glow effect */}
         <motion.div 
-          className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-2xl blur opacity-20"
+          className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-md blur opacity-20"
           animate={{
             opacity: [0.15, 0.25, 0.15]
           }}
