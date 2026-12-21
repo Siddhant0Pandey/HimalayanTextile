@@ -70,6 +70,16 @@
     letter-spacing: -0.015em;
   }
 
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
   :where(a:any-link, button, summary, input, textarea, select):focus-visible {
     outline: 3px solid var(--color-emerald-brand);
     outline-offset: 3px;
@@ -122,10 +132,6 @@
 
 
 @media (max-width: 639px) {
-  h1 {
-    text-wrap: balance;
-  }
-
   h2,
   h3,
   p {
@@ -143,19 +149,16 @@
 
 
 
-.linen-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(24, 32, 27, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(24, 32, 27, 0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
 /* Accessible form states (defer errors until user interaction) */
 .ht-input {
   font: inherit;
   font-size: max(1rem, 1em);
   min-block-size: 48px;
   transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.ht-input::placeholder {
+  color: #68716b;
 }
 
 .ht-input:is(:user-invalid, .user-invalid-fallback) {

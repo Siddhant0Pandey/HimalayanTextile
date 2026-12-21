@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense, lazy } from "react";
 import HeroTitle from "../components/home/HeroTitle";
 import HeroSection from "../components/hero/HeroSection";
 import AboutSection from "../components/home/AboutSection";
@@ -6,7 +6,9 @@ import ProcessSection from "../components/home/ProcessSection";
 import CoreValues from "../components/home/CoreValues";
 import ProductsSection from "../components/home/ProductsSection";
 import WhatSetsUsApartHorizontal from "../components/home/WhatSetsUsApart";
-import MyMap from "../components/map/MyMap";
+
+// Leaflet + map code is the heaviest part of Home and sits at the very bottom.
+const MyMap = lazy(() => import("../components/map/MyMap"));
 
 function Home() {
   return (
@@ -18,7 +20,9 @@ function Home() {
       <CoreValues />
       <ProductsSection />
       <WhatSetsUsApartHorizontal />
-      <MyMap />
+      <Suspense fallback={<div className="min-h-[600px] bg-[#FBF9F5]" />}>
+        <MyMap />
+      </Suspense>
     </div>
   );
 }

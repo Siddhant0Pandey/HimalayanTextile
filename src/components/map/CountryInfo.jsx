@@ -5,7 +5,7 @@ const CountryInfo = ({ countryName, onClose }) => {
   if (!countryName) return null;
 
   return (
-    <div className="absolute bottom-4 left-4 z-[1000] max-w-xs rounded-2xl bg-[#FBF9F5]/95 backdrop-blur-md border border-[#E6DFD1] p-4 shadow-xl flex items-start justify-between gap-4">
+    <div className="absolute bottom-4 left-4 z-[1000] max-w-xs rounded-md bg-[#FBF9F5]/95 backdrop-blur-md border border-[#E6DFD1] p-4 shadow-xl flex items-start justify-between gap-4">
       <div>
         <p className="text-[10px] uppercase tracking-[0.2em] text-[#B88A44] font-semibold">
           Active Export Partner

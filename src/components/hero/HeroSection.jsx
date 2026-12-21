@@ -1,4 +1,5 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { useInView } from "react-intersection-observer";
 import { Pause, Play, ChevronLeft, ChevronRight } from "lucide-react";
 import { sectionsData } from "../data/sectionsData";
 import Reveal from "../common/Reveal";
@@ -6,26 +7,27 @@ import Reveal from "../common/Reveal";
 export default function HeroSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
+  const [shouldLoad, setShouldLoad] = useState(false);
   const videoRef = useRef(null);
+  // Videos are 2–47 MB each: fetch only once the section is near, and pause it off-screen.
+  const { ref: sectionRef, inView } = useInView({ rootMargin: "300px 0px" });
 
   const activeItem = sectionsData[activeIndex];
+
+  useEffect(() => {
+    if (inView) setShouldLoad(true);
+    const video = videoRef.current;
+    if (!video) return;
+    if (inView && isPlaying) video.play().catch(() => {});
+    else video.pause();
+  }, [inView, isPlaying, activeIndex, shouldLoad]);
 
   const handleSelect = (idx) => {
     setActiveIndex(idx);
     setIsPlaying(true);
   };
 
-  const togglePlayback = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      video.play();
-      setIsPlaying(true);
-    } else {
-      video.pause();
-      setIsPlaying(false);
-    }
-  };
+  const togglePlayback = () => setIsPlaying((playing) => !playing);
 
   const handlePrev = () => {
     handleSelect((activeIndex - 1 + sectionsData.length) % sectionsData.length);
@@ -36,18 +38,12 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="bg-[#14261C] text-[#FBF9F5] py-20 md:py-28">
+    <section ref={sectionRef} className="bg-[#14261C] text-[#FBF9F5] py-20 md:py-28">
       <div className="editorial-container">
         <Reveal>
           <div className="max-w-3xl mb-12 md:mb-16">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold mb-3">
-              Why It Matters
-            </p>
             <h2 className="font-serif-display text-[clamp(2rem,4.5vw,3.5rem)] font-semibold leading-[1.08]">
-              There are challenges in the textile industry.{" "}
-              <span className="font-normal text-[#B88A44]">
-                Himalayan Textile is here with the answer.
-              </span>
+              What synthetic textiles cost the planet, and what we do instead.
             </h2>
           </div>
         </Reveal>
@@ -58,13 +54,6 @@ export default function HeroSection() {
             {sectionsData.map((item, idx) => {
               const isSelected = idx === activeIndex;
               const isProblem = item.type === "problem";
-              const challengeNumber = isProblem
-                ? String(
-                    sectionsData
-                      .slice(0, idx + 1)
-                      .filter((section) => section.type === "problem").length
-                  ).padStart(2, "0")
-                : null;
               return (
                 <button
                   key={item.id}
@@ -72,26 +61,15 @@ export default function HeroSection() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleSelect(idx)}
-                  className={`w-full text-left px-5 py-4 rounded-2xl border transition-all duration-200 cursor-pointer flex items-center justify-between gap-4 ${
+                  className={`w-full text-left px-5 py-4 rounded-md border transition-all duration-200 cursor-pointer flex items-center justify-between gap-4 ${
                     isSelected
                       ? "bg-[#FBF9F5] text-[#14261C] border-[#FBF9F5] shadow-lg"
                       : "bg-white/5 text-[#FBF9F5]/80 border-white/10 hover:bg-white/10"
                   }`}
                 >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    {challengeNumber && (
-                      <span
-                        className={`font-mono text-xs shrink-0 ${
-                          isSelected ? "text-[#1B6B42]" : "text-[#B88A44]"
-                        }`}
-                      >
-                        {challengeNumber}
-                      </span>
-                    )}
-                    <span className="font-serif-display text-xl font-semibold truncate">
-                      {item.title}
-                    </span>
-                  </div>
+                  <span className="font-serif-display text-xl font-semibold truncate min-w-0">
+                    {item.title}
+                  </span>
 
                   <span
                     className={`shrink-0 text-[10px] uppercase tracking-[0.18em] font-semibold px-2.5 py-1 rounded-full border ${
@@ -113,19 +91,18 @@ export default function HeroSection() {
 
           {/* Active Story Film Card */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl overflow-hidden bg-[#0D1912] border border-white/10 shadow-2xl">
+            <div className="rounded-md overflow-hidden bg-[#0D1912] border border-white/10 shadow-2xl">
               <div className="relative aspect-video bg-black">
                 <video
                   ref={videoRef}
                   key={activeItem.videoSrc}
-                  autoPlay={isPlaying}
+                  src={shouldLoad ? activeItem.videoSrc : undefined}
+                  preload={shouldLoad ? "auto" : "none"}
                   loop
                   muted
                   playsInline
                   className="w-full h-full object-cover"
-                >
-                  <source src={activeItem.videoSrc} type="video/mp4" />
-                </video>
+                />
                 <div
                   className="absolute inset-0 bg-gradient-to-t from-[#0D1912] via-transparent to-black/25 pointer-events-none"
                   aria-hidden="true"

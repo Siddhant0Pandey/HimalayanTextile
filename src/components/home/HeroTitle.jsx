@@ -5,11 +5,6 @@ import { ArrowRight } from "lucide-react";
 export default function HeroTitle() {
   return (
     <section className="relative overflow-hidden bg-[#FBF9F5] border-b border-[#E6DFD1]">
-      <div
-        className="absolute inset-0 linen-grid-bg opacity-60 pointer-events-none"
-        aria-hidden="true"
-      />
-
       {/* Subtle Himalayan mountain silhouette horizon */}
       <svg
         aria-hidden="true"
@@ -27,15 +22,9 @@ export default function HeroTitle() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Editorial Copy */}
           <div className="lg:col-span-7 space-y-6 animate-editorial-in">
-            <div className="inline-flex items-center gap-2 max-w-full px-4 py-1.5 rounded-full bg-[#E8F2EC] border border-[#1B6B42]/20 text-[#14261C] text-[10px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.2em]">
-              <span>Welcome to the Himalayas</span>
-            </div>
-
             <h1 className="font-serif-display text-[clamp(2.35rem,10vw,5.25rem)] lg:text-[clamp(3.5rem,6vw,5.25rem)] font-semibold leading-[1.02] text-[#14261C]">
               Himalayan Textile{" "}
-              <span className="font-normal text-[#1B6B42]">
-                Industries
-              </span>
+              Industries
             </h1>
 
             <p className="text-base md:text-lg text-[#525E56] max-w-2xl leading-relaxed">
@@ -96,9 +85,13 @@ export default function HeroTitle() {
           {/* Tactile Photography Collage */}
           <div className="lg:col-span-5 grid grid-cols-12 gap-4 items-end">
             <div className="col-span-7">
-              <div className="aspect-[3/4] rounded-[2rem] overflow-hidden border border-[#E6DFD1] shadow-[0_24px_60px_rgba(20,38,28,0.12)] bg-[#F3EFE6]">
+              <div className="aspect-[3/4] rounded-md overflow-hidden border border-[#E6DFD1] shadow-[0_24px_60px_rgba(20,38,28,0.12)] bg-[#F3EFE6]">
                 <img
-                  src="/assets/img/hero-section.jpg"
+                  src="/assets/img/hero-section-1200.webp"
+                  srcSet="/assets/img/hero-section-640.webp 640w, /assets/img/hero-section-1200.webp 1200w"
+                  sizes="(min-width: 1024px) 560px, 105vw"
+                  width={1200}
+                  height={801}
                   alt="Natural Himalayan textile weaving craftsmanship"
                   fetchPriority="high"
                   className="w-full h-full object-cover"
@@ -106,14 +99,18 @@ export default function HeroTitle() {
               </div>
             </div>
             <div className="col-span-5 space-y-4">
-              <div className="aspect-[4/5] rounded-2xl overflow-hidden border border-[#E6DFD1] shadow-lg bg-[#F3EFE6]">
+              <div className="aspect-[4/5] rounded-md overflow-hidden border border-[#E6DFD1] shadow-lg bg-[#F3EFE6]">
                 <img
-                  src="/assets/img/yarn/yarns.jpg"
+                  src="/assets/img/yarn/yarns-800.webp"
+                  srcSet="/assets/img/yarn/yarns-480.webp 480w, /assets/img/yarn/yarns-800.webp 800w"
+                  sizes="(min-width: 1024px) 370px, 55vw"
+                  width={800}
+                  height={533}
                   alt="Hand-spun natural Himalayan yarns"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="rounded-2xl bg-[#14261C] text-[#FBF9F5] p-4 shadow-md">
+              <div className="rounded-md bg-[#14261C] text-[#FBF9F5] p-4 shadow-md">
                 <p className="text-[11px] uppercase tracking-[0.2em] text-[#B88A44] font-semibold">
                   Rukum &amp; Kathmandu
                 </p>

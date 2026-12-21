@@ -4,7 +4,6 @@ import PageHero from "../../common/PageHero";
 const OurStoryHero = () => {
   return (
     <PageHero
-      eyebrow="1995 — Present"
       title="Our Story"
       subtitle="Crafted by hands, cherished by hearts."
       imageSrc="/assets/img/HANDCARDING.jpg"

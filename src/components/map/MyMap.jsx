@@ -34,9 +34,6 @@ const MyMap = () => {
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
-              <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold">
-                International Export Network
-              </p>
               <h2 className="font-serif-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold text-[#14261C] leading-tight">
                 Global Trade Flows
               </h2>
@@ -77,7 +74,7 @@ const MyMap = () => {
         </div>
 
         {/* Map Frame */}
-        <div className="relative z-0 isolate rounded-3xl overflow-hidden border border-[#E6DFD1] shadow-lg bg-[#F3EFE6]">
+        <div className="relative z-0 isolate rounded-md overflow-hidden border border-[#E6DFD1] shadow-lg bg-[#F3EFE6]">
           <MapContainerComponent
             countries={countries}
             onMarkerClick={handleMarkerClick}

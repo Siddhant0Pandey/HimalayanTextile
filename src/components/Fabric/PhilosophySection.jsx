@@ -26,9 +26,6 @@ export default function PhilosophySection() {
       <div className="editorial-container">
         <Reveal>
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold mb-3">
-              Guiding Principles
-            </p>
             <h2 className="font-serif-display text-[clamp(2rem,4vw,3.25rem)] font-semibold text-[#14261C]">
               Our Philosophy
             </h2>
@@ -40,11 +37,9 @@ export default function PhilosophySection() {
             const Icon = value.icon;
             return (
               <Reveal key={value.title} delay={index * 80}>
-                <div className="h-full bg-[#FBF9F5] border border-[#E6DFD1] rounded-2xl p-8 text-center flex flex-col items-center">
-                  <div className="w-12 h-12 rounded-xl bg-[#E8F2EC] text-[#1B6B42] flex items-center justify-center mb-5">
-                    <Icon className="w-6 h-6" aria-hidden="true" />
-                  </div>
-                  <h3 className="font-serif-display text-2xl font-semibold text-[#14261C] mb-2">
+                <div className="h-full bg-[#FBF9F5] border border-[#E6DFD1] rounded-md p-8 text-center flex flex-col items-center">
+                  <h3 className="font-serif-display text-2xl font-semibold text-[#14261C] mb-2 inline-flex items-center gap-2.5">
+                    <Icon className="w-5 h-5 shrink-0 text-[#1B6B42]" aria-hidden="true" />
                     {value.title}
                   </h3>
                   <p className="text-sm text-[#525E56]">{value.description}</p>

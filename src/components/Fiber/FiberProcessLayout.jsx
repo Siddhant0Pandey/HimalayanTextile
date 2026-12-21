@@ -27,7 +27,6 @@ export default function FiberProcessLayout({ data }) {
   return (
     <div className="bg-[#FBF9F5] text-[#18201B]">
       <PageHero
-        eyebrow="Natural Fibre Process"
         title={data.title}
         subtitle={data.subtitle}
         imageSrc={data.heroImage}
@@ -74,9 +73,6 @@ export default function FiberProcessLayout({ data }) {
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
               <div>
-                <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold mb-2">
-                  {data.steps.length}-Stage Craft Lineage
-                </p>
                 <h2 className="font-serif-display text-3xl md:text-4xl font-semibold text-[#14261C]">
                   From Raw Harvest to Woven Textile
                 </h2>
@@ -90,7 +86,7 @@ export default function FiberProcessLayout({ data }) {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {data.steps.map((step, index) => (
               <Reveal key={step.id} delay={(index % 3) * 60}>
-                <article className="h-full bg-[#F3EFE6] border border-[#E6DFD1] rounded-2xl overflow-hidden flex flex-col shadow-xs hover:shadow-md transition-shadow">
+                <article className="h-full bg-[#F3EFE6] border border-[#E6DFD1] rounded-md overflow-hidden flex flex-col shadow-xs hover:shadow-md transition-shadow">
                   <button
                     type="button"
                     onClick={() => setLightboxIndex(index)}
@@ -130,7 +126,7 @@ export default function FiberProcessLayout({ data }) {
 
           {/* About Fiber Essay */}
           <Reveal>
-            <div className="mt-16 rounded-3xl bg-[#F3EFE6] border border-[#E6DFD1] p-8 md:p-12">
+            <div className="mt-16 rounded-md bg-[#F3EFE6] border border-[#E6DFD1] p-8 md:p-12">
               <div
                 className={
                   data.aboutImage
@@ -139,9 +135,6 @@ export default function FiberProcessLayout({ data }) {
                 }
               >
                 <div className={data.aboutImage ? "lg:col-span-7 space-y-4" : "space-y-4"}>
-                  <p className="text-xs uppercase tracking-[0.22em] text-[#B88A44] font-semibold">
-                    Material Monograph
-                  </p>
                   <h2 className="font-serif-display text-3xl md:text-4xl font-semibold text-[#14261C]">
                     {data.aboutHeading}
                   </h2>
@@ -152,7 +145,7 @@ export default function FiberProcessLayout({ data }) {
 
                 {data.aboutImage && (
                   <div className="lg:col-span-5">
-                    <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-[#E6DFD1] shadow-md">
+                    <div className="aspect-[4/3] rounded-md overflow-hidden border border-[#E6DFD1] shadow-md">
                       <img
                         src={data.aboutImage}
                         alt={data.aboutHeading}
@@ -177,7 +170,7 @@ export default function FiberProcessLayout({ data }) {
         onClick={(e) => {
           if (e.target === dialogRef.current) setLightboxIndex(null);
         }}
-        className="m-auto rounded-3xl bg-[#14261C] text-[#FBF9F5] border border-white/15 p-0 max-w-3xl w-[calc(100%-2rem)] shadow-2xl backdrop:bg-[#0D1912]/80 backdrop:backdrop-blur-xs"
+        className="m-auto rounded-md bg-[#14261C] text-[#FBF9F5] border border-white/15 p-0 max-w-3xl w-[calc(100%-2rem)] shadow-2xl backdrop:bg-[#0D1912]/80 backdrop:backdrop-blur-xs"
       >
         {activeStep && (
           <div className="relative">
@@ -190,7 +183,7 @@ export default function FiberProcessLayout({ data }) {
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
 
-            <div className="aspect-[16/10] bg-black overflow-hidden rounded-t-3xl">
+            <div className="aspect-[16/10] bg-black overflow-hidden rounded-t-md">
               <img
                 src={activeStep.bgImage}
                 alt={activeStep.title}

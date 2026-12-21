@@ -83,14 +83,11 @@ const FiberMain = () => {
       <div className="editorial-container">
         <Reveal>
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold mb-3">
-              Explore Nine Botanical &amp; Natural Sources
-            </p>
             <h2 className="font-serif-display text-[clamp(2.25rem,4.5vw,3.5rem)] font-semibold text-[#14261C] mb-3">
               Natural Fibre Collection
             </h2>
             <p className="text-base text-[#525E56]">
-              Exploring the Beauty and Versatility of Natural Fibres
+              Nine natural fibres, each with its own process from raw material to yarn.
             </p>
           </div>
         </Reveal>
@@ -98,7 +95,7 @@ const FiberMain = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           {fiberData.map((fiber, index) => (
             <Reveal key={fiber.id} delay={(index % 3) * 70}>
-              <FiberCard {...fiber} index={index} />
+              <FiberCard {...fiber} />
             </Reveal>
           ))}
         </div>

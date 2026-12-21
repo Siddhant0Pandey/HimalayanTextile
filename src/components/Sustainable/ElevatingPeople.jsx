@@ -27,12 +27,9 @@ export default function ElevatingPeople() {
     <section className="py-20 md:py-24 bg-[#F3EFE6] border-b border-[#E6DFD1]">
       <div className="editorial-container">
         <Reveal>
-          <div className="rounded-3xl bg-[#FBF9F5] border border-[#E6DFD1] p-8 md:p-12 shadow-sm space-y-10">
+          <div className="rounded-md bg-[#FBF9F5] border border-[#E6DFD1] p-8 md:p-12 shadow-sm space-y-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-6 space-y-4">
-                <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold">
-                  Social Responsibility
-                </p>
                 <h2 className="font-serif-display text-[clamp(2rem,4vw,3.25rem)] font-semibold text-[#14261C] leading-tight">
                   Elevating People and Communities
                 </h2>
@@ -46,7 +43,7 @@ export default function ElevatingPeople() {
               </div>
 
               <div className="lg:col-span-6">
-                <div className="aspect-[16/10] rounded-2xl overflow-hidden border border-[#E6DFD1] bg-[#E6DFD1]">
+                <div className="aspect-[16/10] rounded-md overflow-hidden border border-[#E6DFD1] bg-[#E6DFD1]">
                   <img
                     src="/assets/img/elevating.jpg"
                     alt="Elevating communities in Nepal"
@@ -61,13 +58,13 @@ export default function ElevatingPeople() {
               {communityCards.map((card) => (
                 <div
                   key={card.title}
-                  className="bg-[#F3EFE6] border border-[#E6DFD1] rounded-2xl p-6 space-y-4"
+                  className="bg-[#F3EFE6] border border-[#E6DFD1] rounded-md p-6 space-y-4"
                 >
                   <img
                     src={card.image}
                     alt={card.title}
                     loading="lazy"
-                    className="w-16 h-16 rounded-xl object-cover border border-[#E6DFD1]"
+                    className="w-16 h-16 rounded-md object-cover border border-[#E6DFD1]"
                   />
                   <h3 className="font-serif-display text-2xl font-semibold text-[#14261C]">
                     {card.title}

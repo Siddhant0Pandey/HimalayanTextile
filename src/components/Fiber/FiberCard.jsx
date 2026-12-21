@@ -2,9 +2,9 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
-const FiberCard = ({ imageSrc, title, description, index, link }) => {
+const FiberCard = ({ imageSrc, title, description, link }) => {
   return (
-    <article className="group h-full bg-[#F3EFE6] border border-[#E6DFD1] rounded-2xl overflow-hidden flex flex-col shadow-xs hover:shadow-md transition-all">
+    <article className="group h-full bg-[#F3EFE6] border border-[#E6DFD1] rounded-md overflow-hidden flex flex-col shadow-xs hover:shadow-md transition-all">
       <div className="relative aspect-[4/3] overflow-hidden bg-[#E6DFD1]">
         <img
           src={imageSrc}
@@ -12,9 +12,6 @@ const FiberCard = ({ imageSrc, title, description, index, link }) => {
           loading="lazy"
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#14261C]/90 text-[#FBF9F5] font-mono text-xs">
-          {String(index + 1).padStart(2, "0")}
-        </span>
       </div>
 
       <div className="p-6 flex-1 flex flex-col justify-between space-y-4">

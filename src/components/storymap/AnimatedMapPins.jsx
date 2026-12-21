@@ -34,7 +34,7 @@ const AnimatedMapPins = () => {
   }, [selectedCountry]);
 
   return (
-    <div className="rounded-3xl bg-[#F3EFE6] border border-[#E6DFD1] p-5 md:p-8 space-y-6">
+    <div className="rounded-md bg-[#F3EFE6] border border-[#E6DFD1] p-5 md:p-8 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <p className="text-xs uppercase tracking-[0.2em] text-[#B88A44] font-semibold">
@@ -50,7 +50,7 @@ const AnimatedMapPins = () => {
       </div>
 
       {/* World Map */}
-      <div className="relative w-full rounded-2xl overflow-hidden border border-[#E6DFD1] bg-[#FBF9F5]">
+      <div className="relative w-full rounded-md overflow-hidden border border-[#E6DFD1] bg-[#FBF9F5]">
         <img
           src="/assets/MAP.png"
           alt="World trade map showing Himalayan Textile export countries"
@@ -105,7 +105,7 @@ const AnimatedMapPins = () => {
         onClick={(e) => {
           if (e.target === dialogRef.current) setSelectedCountry(null);
         }}
-        className="m-auto rounded-3xl bg-[#FBF9F5] text-[#18201B] border border-[#E6DFD1] p-0 max-w-sm w-[calc(100%-2rem)] shadow-2xl backdrop:bg-[#0D1912]/60 backdrop:backdrop-blur-xs"
+        className="m-auto rounded-md bg-[#FBF9F5] text-[#18201B] border border-[#E6DFD1] p-0 max-w-sm w-[calc(100%-2rem)] shadow-2xl backdrop:bg-[#0D1912]/60 backdrop:backdrop-blur-xs"
       >
         {selectedCountry && (
           <div className="p-8 text-center relative">

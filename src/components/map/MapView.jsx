@@ -23,7 +23,7 @@ const MapView = () => {
 
   return (
     <div ref={ref} className="w-full px-4 py-10 sm:px-6 lg:px-16">
-      <div className="w-full h-[400px] sm:h-[500px] md:h-[600px] rounded-xl overflow-hidden shadow-xl border border-gray-300">
+      <div className="w-full h-[400px] sm:h-[500px] md:h-[600px] rounded-md overflow-hidden shadow-xl border border-gray-300">
         <MapContainer
           center={[28.3949, 84.124]}
           zoom={4}
