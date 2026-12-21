@@ -42,7 +42,7 @@ const AboutSection = () => {
               </p>
               <h2 className="font-serif-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.06] text-[#14261C]">
                 Weaving Tomorrow&apos;s{" "}
-                <span className="italic font-normal text-[#1B6B42]">
+                <span className="font-normal text-[#1B6B42]">
                   Sustainability
                 </span>
               </h2>

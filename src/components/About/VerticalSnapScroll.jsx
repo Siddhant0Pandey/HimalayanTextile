@@ -38,7 +38,7 @@ export default function HorizontalSnapPanels() {
               Since 1995 · Nepal
             </p>
             <h2 className="font-serif-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.06] text-[#14261C]">
-              Himalayan <span className="italic text-[#1B6B42]">Textile</span>
+              Himalayan <span className="text-[#1B6B42]">Textile</span>
             </h2>
             <p className="text-base md:text-lg text-[#525E56] leading-relaxed">
               <strong className="text-[#14261C] font-semibold">

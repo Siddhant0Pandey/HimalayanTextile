@@ -13,7 +13,7 @@ export default function MinimalisticCTA({ product_name = "Textiles" }) {
 
           <h2 className="font-serif-display text-[clamp(2rem,4.5vw,3.5rem)] font-semibold leading-tight text-[#FBF9F5] mb-5">
             Ready to Experience{" "}
-            <span className="italic text-[#B88A44]">Himalayan Quality?</span>
+            <span className="text-[#B88A44]">Himalayan Quality?</span>
           </h2>
 
           <p className="text-base md:text-lg text-[#FBF9F5]/80 max-w-2xl mx-auto mb-10 leading-relaxed font-light">

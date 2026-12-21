@@ -12,7 +12,7 @@ export default function AnimatedHeadhero() {
             Craft &amp; Origin
           </p>
           <h2 className="font-serif-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.06] text-[#14261C]">
-            Why <span className="italic text-[#1B6B42]">Our Yarn?</span>
+            Why <span className="text-[#1B6B42]">Our Yarn?</span>
           </h2>
           <p className="text-base md:text-lg text-[#525E56] leading-relaxed">
             <strong className="text-[#1B6B42] font-semibold">

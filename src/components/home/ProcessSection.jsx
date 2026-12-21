@@ -59,7 +59,7 @@ export default function ProcessSection() {
           {processSteps.map((step, index) => {
             const StepIcon = step.icon;
             return (
-              <Reveal key={step.name} delay={index * 90}>
+              <Reveal key={step.name} delay={index * 90} className="h-full">
                 <article className="group h-full bg-[#FBF9F5] border border-[#E6DFD1] rounded-2xl overflow-hidden flex flex-col shadow-xs hover:shadow-md transition-shadow">
                   <div className="relative aspect-[4/3] overflow-hidden bg-[#E6DFD1]">
                     <img
@@ -74,7 +74,7 @@ export default function ProcessSection() {
                   </div>
 
                   <div className="p-6 flex-1 flex flex-col">
-                    <div className="flex items-center gap-2.5 mb-2.5">
+                    <div className="flex items-center gap-2.5 mb-2.5 min-h-8">
                       <StepIcon
                         className="w-4 h-4 text-[#1B6B42] shrink-0"
                         aria-hidden="true"

@@ -40,7 +40,7 @@ function OurStoryFounderMsg() {
               </div>
 
               <div className="pt-4 border-t border-[#E6DFD1] text-sm">
-                <p className="text-[#525E56] italic mb-1">Warm regards,</p>
+                <p className="text-[#525E56] mb-1">Warm regards,</p>
                 <p className="font-serif-display text-2xl font-semibold text-[#14261C]">
                   Baburam Dangi
                 </p>

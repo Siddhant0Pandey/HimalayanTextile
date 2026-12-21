@@ -48,7 +48,7 @@ const CoreValues = () => {
               Guiding Ethos
             </p>
             <h2 className="font-serif-display text-[clamp(2.5rem,5vw,4rem)] font-semibold leading-[1.02]">
-              Our Core <span className="italic font-normal text-[#B88A44]">Values</span>
+              Our Core <span className="font-normal text-[#B88A44]">Values</span>
             </h2>
             <p className="text-sm md:text-base text-[#FBF9F5]/75 leading-relaxed">
               Four enduring principles that govern every harvest, spindle, and
@@ -56,10 +56,10 @@ const CoreValues = () => {
             </p>
           </Reveal>
 
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 auto-rows-fr gap-6">
             {coreValues.map((value, idx) => (
-              <Reveal key={value.title} delay={idx * 90}>
-                <div className="h-full rounded-2xl bg-white/6 backdrop-blur-sm border border-white/12 p-7 hover:border-[#B88A44]/50 transition-colors">
+              <Reveal key={value.title} delay={idx * 90} className="h-full">
+                <div className="h-full flex flex-col rounded-2xl bg-white/6 backdrop-blur-sm border border-white/12 p-7 hover:border-[#B88A44]/50 transition-colors">
                   <span className="font-mono text-xs text-[#B88A44]">
                     {value.num}
                   </span>

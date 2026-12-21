@@ -45,7 +45,7 @@ export default function HeroSection() {
             </p>
             <h2 className="font-serif-display text-[clamp(2rem,4.5vw,3.5rem)] font-semibold leading-[1.08]">
               There are challenges in the textile industry.{" "}
-              <span className="italic font-normal text-[#B88A44]">
+              <span className="font-normal text-[#B88A44]">
                 Himalayan Textile is here with the answer.
               </span>
             </h2>

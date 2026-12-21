@@ -69,7 +69,7 @@ export default function Making() {
             </p>
             <h2 className="font-serif-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-tight mb-4">
               The Art of{" "}
-              <span className="italic text-[#B88A44]">Yarn Making</span>
+              <span className="text-[#B88A44]">Yarn Making</span>
             </h2>
             <p className="text-base md:text-lg text-[#FBF9F5]/80 leading-relaxed">
               Explore the two primary methods of transforming natural fibers into

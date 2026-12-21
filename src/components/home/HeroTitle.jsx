@@ -33,7 +33,7 @@ export default function HeroTitle() {
 
             <h1 className="font-serif-display text-[clamp(2.35rem,10vw,5.25rem)] lg:text-[clamp(3.5rem,6vw,5.25rem)] font-semibold leading-[1.02] text-[#14261C]">
               Himalayan Textile{" "}
-              <span className="italic font-normal text-[#1B6B42]">
+              <span className="font-normal text-[#1B6B42]">
                 Industries
               </span>
             </h1>

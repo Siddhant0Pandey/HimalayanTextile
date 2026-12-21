@@ -93,7 +93,7 @@ export default function WhatSetsUsApartHorizontal() {
 
                   <h3
                     className={`font-serif-display text-2xl font-semibold leading-snug mb-3 ${
-                      pillar.isQuote ? "italic text-[#B88A44] text-3xl mt-4" : "text-[#14261C]"
+                      pillar.isQuote ? "text-[#B88A44] text-3xl mt-4" : "text-[#14261C]"
                     }`}
                   >
                     {pillar.isQuote ? `"${pillar.title}"` : pillar.title}
