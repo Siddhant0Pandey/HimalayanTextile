@@ -4,7 +4,6 @@ import PageHero from "../common/PageHero";
 const SustainableHero = () => {
   return (
     <PageHero
-      eyebrow="Circular & Climate-Positive"
       title="Sustainability"
       subtitle="Sustainability is a journey, not simply a destination."
       imageSrc="/assets/img/hero.jpg"

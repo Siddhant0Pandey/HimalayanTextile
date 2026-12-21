@@ -129,11 +129,8 @@ const SustainableGoals = () => {
       <div className="editorial-container">
         <Reveal>
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold mb-3">
-              UN 2030 Agenda Alignment
-            </p>
             <h2 className="font-serif-display text-[clamp(2.25rem,4.5vw,3.5rem)] font-semibold text-[#14261C] mb-3">
-              17 Sustainable Development Goals
+              17 UN Sustainable Development Goals
             </h2>
             <p className="text-base text-[#525E56]">
               Every stage of our supply chain from Rolpa to international
@@ -145,7 +142,7 @@ const SustainableGoals = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {sdgs.map((sdg, index) => (
             <Reveal key={sdg.num} delay={(index % 3) * 50}>
-              <article className="group h-full bg-[#F3EFE6] border border-[#E6DFD1] rounded-2xl overflow-hidden flex flex-col shadow-xs hover:shadow-md transition-shadow">
+              <article className="group h-full bg-[#F3EFE6] border border-[#E6DFD1] rounded-md overflow-hidden flex flex-col shadow-xs hover:shadow-md transition-shadow">
                 <div className="aspect-[16/10] overflow-hidden bg-[#E6DFD1] relative">
                   <img
                     src={sdg.image}

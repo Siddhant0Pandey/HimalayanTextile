@@ -37,14 +37,8 @@ const AboutSection = () => {
         <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <div className="lg:col-span-7 space-y-4">
-              <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold">
-                About Himalayan Textile Industries
-              </p>
               <h2 className="font-serif-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.06] text-[#14261C]">
-                Weaving Tomorrow&apos;s{" "}
-                <span className="font-normal text-[#1B6B42]">
-                  Sustainability
-                </span>
+                Natural fibres, spun and woven in Nepal since 1995.
               </h2>
             </div>
 
@@ -83,15 +77,13 @@ const AboutSection = () => {
             const Icon = stat.icon;
             return (
               <Reveal key={stat.label} delay={idx * 80}>
-                <div className="h-full rounded-2xl bg-[#F3EFE6] border border-[#E6DFD1] p-7 flex flex-col justify-between hover:border-[#1B6B42]/40 transition-colors">
-                  <div className="w-11 h-11 rounded-xl bg-[#14261C] text-[#FBF9F5] flex items-center justify-center mb-6">
-                    <Icon className="w-5 h-5" aria-hidden="true" />
-                  </div>
+                <div className="h-full rounded-md bg-[#F3EFE6] border border-[#E6DFD1] p-7 flex flex-col justify-between hover:border-[#1B6B42]/40 transition-colors">
                   <div>
                     <div className="font-serif-display text-4xl md:text-5xl font-semibold text-[#14261C]">
                       {stat.value}
                     </div>
-                    <h3 className="font-sans text-base font-semibold text-[#18201B] mt-2">
+                    <h3 className="font-sans text-base font-semibold text-[#18201B] mt-2 flex items-center gap-2">
+                      <Icon className="w-4 h-4 shrink-0 text-[#1B6B42]" aria-hidden="true" />
                       {stat.label}
                     </h3>
                     <p className="text-sm text-[#525E56] mt-1">{stat.detail}</p>

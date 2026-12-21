@@ -39,9 +39,6 @@ const AboutKeyStrength = () => {
       <div className="editorial-container">
         <Reveal>
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold mb-3">
-              Why Partners Choose Us
-            </p>
             <h2 className="font-serif-display text-[clamp(2.25rem,4.5vw,3.5rem)] font-semibold text-[#14261C]">
               Our Key Strengths
             </h2>
@@ -53,12 +50,10 @@ const AboutKeyStrength = () => {
             const Icon = card.icon;
             return (
               <Reveal key={card.title} delay={index * 70}>
-                <div className="h-full bg-[#F3EFE6] border border-[#E6DFD1] rounded-2xl p-6 flex flex-col justify-between hover:border-[#1B6B42]/40 transition-colors">
-                  <div className="w-11 h-11 rounded-xl bg-[#E8F2EC] text-[#1B6B42] flex items-center justify-center text-xl mb-5">
-                    <Icon aria-hidden="true" />
-                  </div>
+                <div className="h-full bg-[#F3EFE6] border border-[#E6DFD1] rounded-md p-6 flex flex-col justify-between hover:border-[#1B6B42]/40 transition-colors">
                   <div>
-                    <h3 className="font-serif-display text-2xl font-semibold text-[#14261C] mb-2">
+                    <h3 className="font-serif-display text-2xl font-semibold text-[#14261C] mb-2 flex items-center gap-2.5">
+                      <Icon className="w-5 h-5 shrink-0 text-[#1B6B42]" aria-hidden="true" />
                       {card.title}
                     </h3>
                     <p className="text-sm text-[#525E56] leading-relaxed">

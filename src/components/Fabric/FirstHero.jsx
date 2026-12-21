@@ -4,9 +4,8 @@ import PageHero from "../common/PageHero";
 const FirstHero = () => {
   return (
     <PageHero
-      eyebrow="Handloom & Sustainable Yardage"
       title="Fabric"
-      subtitle="Weaving a Greener Future with Himalayan Textile"
+      subtitle="Handloom and machine-woven fabric from natural fibres."
       imageSrc="/assets/img/fabric/hero.jpg"
       imageAlt="Woven Himalayan natural textiles"
       breadcrumbs={[{ label: "Home", to: "/" }, { label: "Fabric" }]}

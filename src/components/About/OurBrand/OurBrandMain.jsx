@@ -9,7 +9,7 @@ const OurBrandMain = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Brand Feature Image */}
           <Reveal className="lg:col-span-6 space-y-6">
-            <div className="rounded-3xl overflow-hidden border border-[#E6DFD1] shadow-lg bg-[#F3EFE6]">
+            <div className="rounded-md overflow-hidden border border-[#E6DFD1] shadow-lg bg-[#F3EFE6]">
               <img
                 src="/assets/img/Dangi.png"
                 alt="Dangiz by Himalayan Textile Industries"
@@ -51,9 +51,6 @@ const OurBrandMain = () => {
 
           {/* Editorial Story & Product Grid */}
           <Reveal delay={100} className="lg:col-span-6 space-y-6">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold">
-              Consumer Lifestyle Line
-            </p>
             <h2 className="font-serif-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold text-[#14261C] leading-none">
               Dangiz
             </h2>
@@ -67,7 +64,7 @@ const OurBrandMain = () => {
             </p>
 
             <div className="grid grid-cols-2 gap-4 pt-4">
-              <div className="row-span-2 aspect-[3/4] rounded-2xl overflow-hidden border border-[#E6DFD1] bg-[#F3EFE6]">
+              <div className="row-span-2 aspect-[3/4] rounded-md overflow-hidden border border-[#E6DFD1] bg-[#F3EFE6]">
                 <img
                   src="/assets/img/hero/hemp.jpg"
                   alt="Dangiz natural hemp lifestyle goods"
@@ -75,7 +72,7 @@ const OurBrandMain = () => {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-[#E6DFD1] bg-[#F3EFE6]">
+              <div className="aspect-[4/3] rounded-md overflow-hidden border border-[#E6DFD1] bg-[#F3EFE6]">
                 <img
                   src="/assets/img/hero/brand2.jpg"
                   alt="Dangiz sustainable fabric accessory"
@@ -83,7 +80,7 @@ const OurBrandMain = () => {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-[#E6DFD1] bg-[#F3EFE6]">
+              <div className="aspect-[4/3] rounded-md overflow-hidden border border-[#E6DFD1] bg-[#F3EFE6]">
                 <img
                   src="/assets/img/hero/DANGIZ-TRAY.jpg"
                   alt="Dangiz crafted natural tray"

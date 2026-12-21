@@ -13,7 +13,7 @@ function JournalsContent() {
         {/* Featured Story */}
         {featuredPost && (
           <Reveal>
-            <article className="rounded-3xl bg-[#F3EFE6] border border-[#E6DFD1] overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-sm">
+            <article className="rounded-md bg-[#F3EFE6] border border-[#E6DFD1] overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-sm">
               <div className="lg:col-span-6 aspect-[16/10] lg:aspect-auto bg-[#E6DFD1] overflow-hidden">
                 <img
                   src={featuredPost.image}
@@ -74,7 +74,7 @@ function JournalsContent() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           {restPosts.map((post, index) => (
             <Reveal key={post.id} delay={(index % 3) * 70}>
-              <article className="group h-full bg-[#F3EFE6] border border-[#E6DFD1] rounded-2xl overflow-hidden flex flex-col shadow-xs hover:shadow-md transition-shadow">
+              <article className="group h-full bg-[#F3EFE6] border border-[#E6DFD1] rounded-md overflow-hidden flex flex-col shadow-xs hover:shadow-md transition-shadow">
                 <Link
                   to={post.link}
                   className="aspect-[16/10] overflow-hidden bg-[#E6DFD1] block"

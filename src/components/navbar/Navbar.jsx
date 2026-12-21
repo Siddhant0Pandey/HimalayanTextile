@@ -183,7 +183,7 @@ function Navbar() {
                   id="desktop-about-menu"
                   className="absolute left-0 top-full pt-2 w-72 z-50"
                 >
-                  <ul className="bg-[#FBF9F5] border border-[#E6DFD1] rounded-2xl shadow-[0_20px_45px_rgba(20,38,28,0.12)] p-2 space-y-1">
+                  <ul className="bg-[#FBF9F5] border border-[#E6DFD1] rounded-md shadow-[0_20px_45px_rgba(20,38,28,0.12)] p-2 space-y-1">
                     {ABOUT_SUBLINKS.map((item) => {
                       const active = pathname === item.to;
                       return (
@@ -192,7 +192,7 @@ function Navbar() {
                             to={item.to}
                             aria-current={active ? "page" : undefined}
                             onClick={() => setAboutOpen(false)}
-                            className={`flex flex-col px-3.5 py-2.5 rounded-xl transition-colors ${
+                            className={`flex flex-col px-3.5 py-2.5 rounded-md transition-colors ${
                               active
                                 ? "bg-[#E8F2EC] text-[#14261C]"
                                 : "hover:bg-[#F3EFE6] text-[#18201B]"
@@ -362,7 +362,7 @@ function Navbar() {
                     <Link
                       to="/"
                       aria-current={pathname === "/" ? "page" : undefined}
-                      className={`flex items-center justify-between px-4 py-3 rounded-xl text-lg font-medium transition-colors ${
+                      className={`flex items-center justify-between px-4 py-3 rounded-md text-lg font-medium transition-colors ${
                         pathname === "/"
                           ? "bg-[#1B6B42] text-white"
                           : "hover:bg-white/10 text-[#FBF9F5]/90"
@@ -378,7 +378,7 @@ function Navbar() {
                       aria-expanded={mobileAboutOpen}
                       aria-controls="mobile-about-sublinks"
                       onClick={() => setMobileAboutOpen((prev) => !prev)}
-                      className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-lg font-medium transition-colors cursor-pointer ${
+                      className={`w-full flex items-center justify-between px-4 py-3 rounded-md text-lg font-medium transition-colors cursor-pointer ${
                         isAboutActive
                           ? "bg-white/15 text-white"
                           : "hover:bg-white/10 text-[#FBF9F5]/90"
@@ -440,7 +440,7 @@ function Navbar() {
                       <Link
                         to={item.to}
                         aria-current={item.active ? "page" : undefined}
-                        className={`flex items-center justify-between px-4 py-3 rounded-xl text-lg font-medium transition-colors ${
+                        className={`flex items-center justify-between px-4 py-3 rounded-md text-lg font-medium transition-colors ${
                           item.active
                             ? "bg-[#1B6B42] text-white"
                             : "hover:bg-white/10 text-[#FBF9F5]/90"

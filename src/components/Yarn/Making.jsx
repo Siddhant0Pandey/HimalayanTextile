@@ -64,12 +64,9 @@ export default function Making() {
       <div className="editorial-container">
         <Reveal>
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold mb-3">
-              Yarn Production Methods
-            </p>
             <h2 className="font-serif-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-tight mb-4">
               The Art of{" "}
-              <span className="text-[#B88A44]">Yarn Making</span>
+              Yarn Making
             </h2>
             <p className="text-base md:text-lg text-[#FBF9F5]/80 leading-relaxed">
               Explore the two primary methods of transforming natural fibers into
@@ -112,9 +109,7 @@ export default function Making() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-white/10 border border-[#B88A44]/40 text-[#B88A44] flex items-center justify-center shrink-0">
-                <Icon className="w-5 h-5" aria-hidden="true" />
-              </div>
+              <Icon className="w-7 h-7 shrink-0 text-[#B88A44]" aria-hidden="true" />
               <div>
                 <span className="font-mono text-xs text-[#B88A44]">
                   Method {current.number}
@@ -137,7 +132,7 @@ export default function Making() {
                 {current.features.map((feature) => (
                   <li
                     key={feature}
-                    className="flex items-center gap-2.5 text-sm text-[#FBF9F5]/85 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5"
+                    className="flex items-center gap-2.5 text-sm text-[#FBF9F5]/85 bg-white/5 border border-white/10 rounded-md px-4 py-2.5"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-[#B88A44] shrink-0" />
                     <span>{feature}</span>
@@ -148,7 +143,7 @@ export default function Making() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative rounded-3xl overflow-hidden border border-white/15 bg-[#0D1912] shadow-2xl">
+            <div className="relative rounded-md overflow-hidden border border-white/15 bg-[#0D1912] shadow-2xl">
               <div className="aspect-video relative bg-black">
                 <video
                   ref={videoRef}

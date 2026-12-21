@@ -43,7 +43,7 @@ export default function MissionSection() {
           <h2 className="text-3xl font-bold text-orange-600">Our Mission</h2>
           <div
             ref={para1Ref}
-            className="bg-white shadow-md rounded-2xl p-4 w-full"
+            className="bg-white shadow-md rounded-md p-4 w-full"
           >
             <p>
               At the heart of our textile innovations lies a deep commitment to
@@ -62,7 +62,7 @@ export default function MissionSection() {
         <div className="flex flex-col items-end space-y-6">
           <div
             ref={para2Ref}
-            className="bg-white shadow-md rounded-2xl p-4 w-full md:max-w-xs"
+            className="bg-white shadow-md rounded-md p-4 w-full md:max-w-xs"
           >
             <p>
               Every fabric we produce tells a story of responsibility—from using
@@ -71,7 +71,7 @@ export default function MissionSection() {
           </div>
           <div
             ref={para3Ref}
-            className="bg-white shadow-md rounded-2xl p-4 w-full md:max-w-xs"
+            className="bg-white shadow-md rounded-md p-4 w-full md:max-w-xs"
           >
             <p>
               Our mission is to weave a better future—combining quality,

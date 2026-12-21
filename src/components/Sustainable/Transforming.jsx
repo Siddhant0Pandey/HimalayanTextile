@@ -24,11 +24,8 @@ export default function Transforming() {
     <section className="py-20 md:py-28 bg-[#FBF9F5]">
       <div className="editorial-container">
         <Reveal>
-          <div className="rounded-3xl bg-[#14261C] text-[#FBF9F5] p-8 md:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center shadow-xl">
+          <div className="rounded-md bg-[#14261C] text-[#FBF9F5] p-8 md:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center shadow-xl">
             <div className="lg:col-span-6 space-y-6">
-              <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold">
-                Environmental Vision
-              </p>
               <h2 className="font-serif-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-tight">
                 Transforming the Planet: A Vision for the Future
               </h2>
@@ -42,7 +39,7 @@ export default function Transforming() {
                 {initiatives.map((item) => (
                   <li
                     key={item.title}
-                    className="rounded-2xl bg-white/6 border border-white/10 p-5"
+                    className="rounded-md bg-white/6 border border-white/10 p-5"
                   >
                     <h3 className="font-serif-display text-xl font-semibold text-[#B88A44] mb-1">
                       {item.title}
@@ -56,7 +53,7 @@ export default function Transforming() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-white/15 bg-[#0D1912]">
+              <div className="aspect-[4/3] rounded-md overflow-hidden border border-white/15 bg-[#0D1912]">
                 <img
                   src="/assets/img/transform.jpg"
                   alt="Forest restoration and sustainable textile future"

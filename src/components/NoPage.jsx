@@ -4,11 +4,8 @@ import { ArrowLeft } from "lucide-react";
 
 function NoPage() {
   return (
-    <section className="min-h-[75dvh] bg-[#FBF9F5] text-[#18201B] flex items-center justify-center px-6 py-20 linen-grid-bg">
-      <div className="text-center max-w-lg bg-[#F3EFE6] border border-[#E6DFD1] rounded-3xl p-10 md:p-14 shadow-sm">
-        <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold mb-3">
-          Uncharted Thread
-        </p>
+    <section className="min-h-[75dvh] bg-[#FBF9F5] text-[#18201B] flex items-center justify-center px-6 py-20">
+      <div className="text-center max-w-lg bg-[#F3EFE6] border border-[#E6DFD1] rounded-md p-10 md:p-14 shadow-sm">
         <h1 className="font-serif-display text-7xl md:text-8xl font-semibold text-[#14261C] leading-none">
           404
         </h1>

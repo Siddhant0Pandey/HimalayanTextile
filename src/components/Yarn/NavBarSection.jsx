@@ -4,7 +4,6 @@ import PageHero from "../common/PageHero";
 const NavBarSection = () => {
   return (
     <PageHero
-      eyebrow="Hand-Spun & Precision Spun"
       title="Yarn"
       subtitle="Spinning a Sustainable Future with Himalayan Yarns."
       imageSrc="/assets/img/yarn/hero_yarn.jpg"

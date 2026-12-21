@@ -42,14 +42,8 @@ export default function HeroSection() {
       <div className="editorial-container">
         <Reveal>
           <div className="max-w-3xl mb-12 md:mb-16">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold mb-3">
-              Why It Matters
-            </p>
             <h2 className="font-serif-display text-[clamp(2rem,4.5vw,3.5rem)] font-semibold leading-[1.08]">
-              There are challenges in the textile industry.{" "}
-              <span className="font-normal text-[#B88A44]">
-                Himalayan Textile is here with the answer.
-              </span>
+              What synthetic textiles cost the planet, and what we do instead.
             </h2>
           </div>
         </Reveal>
@@ -60,13 +54,6 @@ export default function HeroSection() {
             {sectionsData.map((item, idx) => {
               const isSelected = idx === activeIndex;
               const isProblem = item.type === "problem";
-              const challengeNumber = isProblem
-                ? String(
-                    sectionsData
-                      .slice(0, idx + 1)
-                      .filter((section) => section.type === "problem").length
-                  ).padStart(2, "0")
-                : null;
               return (
                 <button
                   key={item.id}
@@ -74,26 +61,15 @@ export default function HeroSection() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleSelect(idx)}
-                  className={`w-full text-left px-5 py-4 rounded-2xl border transition-all duration-200 cursor-pointer flex items-center justify-between gap-4 ${
+                  className={`w-full text-left px-5 py-4 rounded-md border transition-all duration-200 cursor-pointer flex items-center justify-between gap-4 ${
                     isSelected
                       ? "bg-[#FBF9F5] text-[#14261C] border-[#FBF9F5] shadow-lg"
                       : "bg-white/5 text-[#FBF9F5]/80 border-white/10 hover:bg-white/10"
                   }`}
                 >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    {challengeNumber && (
-                      <span
-                        className={`font-mono text-xs shrink-0 ${
-                          isSelected ? "text-[#1B6B42]" : "text-[#B88A44]"
-                        }`}
-                      >
-                        {challengeNumber}
-                      </span>
-                    )}
-                    <span className="font-serif-display text-xl font-semibold truncate">
-                      {item.title}
-                    </span>
-                  </div>
+                  <span className="font-serif-display text-xl font-semibold truncate min-w-0">
+                    {item.title}
+                  </span>
 
                   <span
                     className={`shrink-0 text-[10px] uppercase tracking-[0.18em] font-semibold px-2.5 py-1 rounded-full border ${
@@ -115,7 +91,7 @@ export default function HeroSection() {
 
           {/* Active Story Film Card */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl overflow-hidden bg-[#0D1912] border border-white/10 shadow-2xl">
+            <div className="rounded-md overflow-hidden bg-[#0D1912] border border-white/10 shadow-2xl">
               <div className="relative aspect-video bg-black">
                 <video
                   ref={videoRef}

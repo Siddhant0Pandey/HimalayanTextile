@@ -139,7 +139,7 @@ function Contact() {
   };
 
   const fieldClasses = (fieldName) =>
-    `ht-input w-full px-4 py-3 rounded-xl border bg-[#FBF9F5] text-[#18201B] focus:border-[#1B6B42] ${
+    `ht-input w-full px-4 py-3 rounded-md border bg-[#FBF9F5] text-[#18201B] focus:border-[#1B6B42] ${
       errors[fieldName]
         ? "border-[#b42318] bg-[#fef3f2]"
         : "border-[#18201B]/25"
@@ -148,9 +148,8 @@ function Contact() {
   return (
     <div className="bg-[#FBF9F5] text-[#18201B]">
       <PageHero
-        eyebrow="Direct Inquiry"
         title="Contact Us"
-        subtitle="We'd love to hear from you. Send us a message below."
+        subtitle="For samples, wholesale orders or custom partnerships."
         imageSrc="/assets/img/hero-section2.jpg"
         imageAlt="Himalayan Textile Industries studio in Nepal"
         breadcrumbs={[{ label: "Home", to: "/" }, { label: "Contact" }]}
@@ -162,9 +161,6 @@ function Contact() {
             {/* Contact Information */}
             <Reveal className="lg:col-span-5 space-y-8">
               <div>
-                <p className="text-xs uppercase tracking-[0.24em] text-[#B88A44] font-semibold mb-2">
-                  Reach Out
-                </p>
                 <h2 className="font-serif-display text-3xl md:text-4xl font-semibold text-[#14261C] mb-3">
                   Contact Info
                 </h2>
@@ -175,12 +171,10 @@ function Contact() {
               </div>
 
               <div className="space-y-4">
-                <div className="rounded-2xl bg-[#F3EFE6] border border-[#E6DFD1] p-5 flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#14261C] text-[#FBF9F5] flex items-center justify-center shrink-0">
-                    <Mail className="w-4 h-4" aria-hidden="true" />
-                  </div>
+                <div className="rounded-md bg-[#F3EFE6] border border-[#E6DFD1] p-5">
                   <div>
-                    <h3 className="text-xs uppercase tracking-[0.18em] text-[#525E56] font-semibold">
+                    <h3 className="text-xs uppercase tracking-[0.18em] text-[#525E56] font-semibold flex items-center gap-2">
+                      <Mail className="w-4 h-4 shrink-0 text-[#1B6B42]" aria-hidden="true" />
                       Email
                     </h3>
                     <a
@@ -192,12 +186,10 @@ function Contact() {
                   </div>
                 </div>
 
-                <div className="rounded-2xl bg-[#F3EFE6] border border-[#E6DFD1] p-5 flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#14261C] text-[#FBF9F5] flex items-center justify-center shrink-0">
-                    <Phone className="w-4 h-4" aria-hidden="true" />
-                  </div>
+                <div className="rounded-md bg-[#F3EFE6] border border-[#E6DFD1] p-5">
                   <div>
-                    <h3 className="text-xs uppercase tracking-[0.18em] text-[#525E56] font-semibold">
+                    <h3 className="text-xs uppercase tracking-[0.18em] text-[#525E56] font-semibold flex items-center gap-2">
+                      <Phone className="w-4 h-4 shrink-0 text-[#1B6B42]" aria-hidden="true" />
                       Phone
                     </h3>
                     <a
@@ -209,12 +201,10 @@ function Contact() {
                   </div>
                 </div>
 
-                <div className="rounded-2xl bg-[#F3EFE6] border border-[#E6DFD1] p-5 flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#14261C] text-[#FBF9F5] flex items-center justify-center shrink-0">
-                    <MapPin className="w-4 h-4" aria-hidden="true" />
-                  </div>
+                <div className="rounded-md bg-[#F3EFE6] border border-[#E6DFD1] p-5">
                   <div>
-                    <h3 className="text-xs uppercase tracking-[0.18em] text-[#525E56] font-semibold">
+                    <h3 className="text-xs uppercase tracking-[0.18em] text-[#525E56] font-semibold flex items-center gap-2">
+                      <MapPin className="w-4 h-4 shrink-0 text-[#1B6B42]" aria-hidden="true" />
                       Address
                     </h3>
                     <p className="text-base font-medium text-[#14261C]">
@@ -234,7 +224,7 @@ function Contact() {
                 onSubmit={handleSubmit}
                 noValidate
                 aria-labelledby="contact-form-heading"
-                className="rounded-3xl bg-[#F3EFE6] border border-[#E6DFD1] p-7 sm:p-10 shadow-sm space-y-6"
+                className="rounded-md bg-[#F3EFE6] border border-[#E6DFD1] p-7 sm:p-10 shadow-sm space-y-6"
               >
                 <h2
                   id="contact-form-heading"
@@ -369,7 +359,7 @@ function Contact() {
 
           {/* Location Map */}
           <Reveal>
-            <div className="contact-map-wrapper rounded-3xl overflow-hidden border border-[#E6DFD1] shadow-md bg-[#F3EFE6]">
+            <div className="contact-map-wrapper rounded-md overflow-hidden border border-[#E6DFD1] shadow-md bg-[#F3EFE6]">
               <iframe
                 title="Himalayan Textile Industries location map in Rolpa, Nepal"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3512.7890008687627!2d82.63087324208507!3d28.30471515000736!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3997ddf0c876d2e9%3A0xfd4b62bd9905fe44!2sHimalayan%20Textile%20Industries!5e0!3m2!1sen!2snp!4v1747030788211!5m2!1sen!2snp"
